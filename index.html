@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#0a0a0c">
+<title>محلل فواتير السمسرة — MAS TRADING</title>
+<style>
+:root{
+  --bg:#0a0a0c; --panel:#141419; --panel2:#1b1b22; --line:#2b2b35;
+  --gold:#d4af37; --gold2:#f2d98a; --text:#f6f2e7; --muted:#a29a86;
+  --green:#3ddc84; --red:#ff6b6b; --amber:#ffb347;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Droid Arabic Kufi",system-ui,sans-serif;
+  font-size:17px;line-height:1.55}
+body{padding-bottom:40px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(180deg,#15151b,#0a0a0c);border-bottom:2px solid var(--gold);
+  padding:14px 0 10px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:nowrap}
+.brand h1{font-size:22px;margin:0;color:var(--gold2);font-weight:800;letter-spacing:.3px}
+.brand .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.logo{width:44px;height:44px;border:2px solid var(--gold);border-radius:12px;display:flex;
+  align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:15px;flex:0 0 auto}
+button{font-family:inherit;font-size:16px;cursor:pointer}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;font-weight:600;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(180deg,#e8c960,#c9a227);color:#1a1400;border-color:#e8c960;font-weight:800}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn.danger{color:var(--red);border-color:#5a2b2b}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px}
+.tab.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+section.page{display:none;padding-top:16px}
+section.page.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--gold2);font-weight:800}
+.card h3{margin:14px 0 8px;font-size:16px;color:var(--gold);font-weight:700}
+.hint{color:var(--muted);font-size:14px;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:110px}
+.field label{font-size:13px;color:var(--muted)}
+input,select,textarea{font-family:inherit;font-size:17px;background:#0f0f13;color:var(--text);
+  border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,select,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:120px;resize:vertical;font-size:15px;line-height:1.5}
+input[type=file]{padding:9px;font-size:14px;background:#0f0f13}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:linear-gradient(180deg,#191920,#101014);border:1px solid var(--line);border-radius:16px;
+  padding:14px;text-align:center}
+.kpi .k{font-size:13px;color:var(--muted);margin-bottom:6px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .v.pos{color:var(--green)} .kpi .v.neg{color:var(--red)}
+.kpi .u{font-size:12px;color:var(--muted);margin-top:4px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 9px;text-align:center;border-bottom:1px solid #22222b;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{background:#191921;color:var(--gold);font-size:14px;font-weight:700;position:sticky;top:0;white-space:normal}
+td:first-child,th:first-child{position:sticky;right:0;background:#16161c;z-index:1}
+tbody tr td:first-child{background:#141419}
+.num{direction:ltr;unicode-bidi:isolate}
+td{font-size:16px}
+tr:last-child td{border-bottom:none}
+td.sym{font-weight:800;color:var(--gold2)}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+td input{padding:7px 6px;font-size:15px;text-align:center;border-radius:8px;min-width:70px}
+td select{padding:7px 6px;font-size:15px}
+.total-row td{font-weight:800;color:var(--gold2);background:#191921;font-size:17px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.buy{background:#10361f;color:#6ff0a4}
+.pill.sell{background:#3a1414;color:#ff9a9a}
+.pill.ok{background:#10361f;color:#6ff0a4}
+.pill.bad{background:#3a1414;color:#ff9a9a}
+.pill.warn{background:#3a2c10;color:var(--amber)}
+.msg{border-radius:12px;padding:11px 13px;margin-top:10px;font-size:15px}
+.msg.ok{background:#0f2a1a;color:#8ef0b4;border:1px solid #1d4a30}
+.msg.err{background:#2c1414;color:#ffb0b0;border:1px solid #5a2b2b}
+.msg.info{background:#141a2c;color:#a9c1ff;border:1px solid #26325a}
+.msg.warn{background:#2c2312;color:#ffd08a;border:1px solid #5a4520}
+.hidden{display:none!important}
+.tbl-wrap.compact table{min-width:0}
+.tbl-wrap.compact th,.tbl-wrap.compact td{padding:8px 5px;font-size:14px;white-space:normal}
+.stockcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.stockcard .sc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #26262f;padding-bottom:8px;margin-bottom:8px}
+.stockcard .sc-sym{font-size:20px;font-weight:800;color:var(--gold2)}
+.stockcard .sc-net{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stockcard .sc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px}
+.stockcard .sc-grid div{display:flex;justify-content:space-between;gap:8px;font-size:15px;border-bottom:1px dotted #24242c;padding:3px 0}
+.stockcard .sc-grid span:first-child{color:var(--muted)}
+.stockcard .sc-grid span:last-child{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+@media(min-width:760px){.stockcard .sc-grid{grid-template-columns:repeat(4,1fr)}}
+.rowcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.rowcard .rc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rowcard .rc-top .sym{font-weight:800;color:var(--gold2);font-size:19px}
+.rowcard .rc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.rowcard .rc-grid label{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
+.rowcard .rc-grid input,.rowcard .rc-grid select{padding:9px 8px;font-size:16px}
+.rowcard .rc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--muted)}
+.rowcard .rc-foot b{color:var(--gold2);font-size:17px}
+@media(min-width:760px){.rowcard .rc-grid{grid-template-columns:repeat(4,1fr)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+.stat-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #26262f}
+.stat-line:last-child{border-bottom:none}
+.stat-line .l{color:var(--muted)}
+.stat-line .r{font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold2)}
+.big{font-size:30px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:22px 0 10px}
+.en{direction:ltr;text-align:left}
+body.en{direction:ltr}
+body.en .tabs{justify-content:flex-start}
+@media print{
+  body.stmt-print header,body.stmt-print footer,body.stmt-print .no-print{display:none!important}
+  body.stmt-print section.page{display:none!important}
+  body.stmt-print #page-stmt{display:block!important;padding:0}
+  body.stmt-print{background:#fff!important;padding:0}
+  body.stmt-print .wrap{background:#fff!important}
+  body.stmt-print .wrap>*{background:transparent}
+  body.stmt-print .stmt{border:none;border-radius:0;box-shadow:none;margin:0}
+  .stmt,.stmt *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  body{background:#fff;color:#000}
+  header,.tabs,.no-print,footer{display:none!important}
+  section.page{display:block!important}
+  .card{border:1px solid #999;background:#fff;color:#000;break-inside:avoid}
+  .kpi{border:1px solid #999;background:#fff}
+  .kpi .v,.card h2,.card h3,td.sym,.total-row td{color:#8a6d00}
+  th{background:#f0e6c8;color:#000}
+  td,th{border-bottom:1px solid #bbb;color:#000}
+  .tbl-wrap{border:none}
+  table{min-width:0;font-size:11px}
+  td,th{padding:5px 4px;font-size:11px;white-space:normal}
+}
+#stmtView{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+@media print{body.stmt-print #stmtView{overflow:visible!important}}
+@media (max-width:560px){.stmt{padding:14px 10px!important}.stmt td,.stmt th{font-size:11px!important;padding:4px 3px!important}.stmt .ttl{font-size:21px!important}.stmt .kpi b{font-size:16px!important}}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.mapfield.req label{color:var(--gold)}
+table.prev{width:100%;border-collapse:collapse;font-size:12.5px}
+table.prev th{background:rgba(201,162,39,.18);color:var(--gold);padding:6px;border:1px solid rgba(201,162,39,.25);font-weight:700}
+table.prev td{padding:5px 6px;border:1px solid rgba(255,255,255,.08);text-align:center}
+table.prev td.n{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="logo">MAS</div>
+        <div>
+          <h1 data-i18n="app.title">محلل فواتير السمسرة</h1>
+          <div class="sub" data-i18n="app.sub">أسطول وتايكون — عمولات، متوسطات، صفقات عكسية</div>
+        </div>
+      </div>
+      <button class="btn small" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-page="input" data-i18n="tab.input">الإدخال</button>
+      <button class="tab" data-page="analysis" data-i18n="tab.analysis">التحليل</button>
+      <button class="tab" data-page="fees" data-i18n="tab.fees">العمولات</button>
+      <button class="tab" data-page="rev" data-i18n="tab.rev">الصفقات العكسية</button>
+      <button class="tab" data-page="stmt" data-i18n="tab.stmt">كشف حساب</button>
+      <button class="tab" data-page="settings" data-i18n="tab.settings">الإعدادات</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section class="page on" id="page-input">
+  <div class="card">
+    <h2 data-i18n="imp.title">استيراد الفواتير</h2>
+    <p class="hint" data-i18n="imp.hint">اختر ملف PDF لفواتير السمسرة (يمكن اختيار أكثر من ملف)، أو الصق نص الفاتورة، أو أدخل السطور يدويًا.</p>
+    <div class="row">
+      <div class="field" style="flex:1 1 180px">
+        <label data-i18n="imp.broker">الوسيط</label>
+        <select id="impBroker">
+          <option value="ostoul" data-i18n="broker.ostoul">أسطول</option>
+          <option value="tycoon" data-i18n="broker.tycoon">تايكون</option>
+          <option value="other" data-i18n="broker.other">أخرى</option>
+        </select>
+      </div>
+      <div class="field" style="flex:2 1 260px">
+        <label data-i18n="imp.file">ملف PDF</label>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple>
+      </div>
+    </div>
+    <div id="importMsg"></div>
+    <h3 data-i18n="imp.paste">أو الصق نص الفاتورة</h3>
+    <textarea id="pasteBox" data-i18n-ph="imp.pastePh" placeholder="الصق هنا النص المنسوخ من الفاتورة أو من ملف Excel (أعمدة: الرمز، النوع، الكمية، السعر، العمولة، رسوم، التاريخ)"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" onclick="parsePasted()" data-i18n="btn.parse">تحليل النص</button>
+      <button class="btn ghost small" onclick="showRaw()" data-i18n="btn.raw">عرض النص المستخرج</button>
+    </div>
+    <div id="rawWrap" class="hidden" style="margin-top:10px">
+      <textarea id="rawBox" style="min-height:180px"></textarea>
+      <p class="note" data-i18n="imp.rawNote">هذا نص الملف كما استخرجه التطبيق. لو الأرقام ظهرت مقلوبة أو ناقصة، عدّل النص هنا ثم اضغط «تحليل النص».</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="sin.title">استيراد كشف CSV / Excel</h2>
+    <p class="hint" data-i18n="sin.hint">اختار كشف الحساب اللي الوسيط بعته (CSV أو xlsx). التطبيق يقرأ العناوين العربية والإنجليزية والأرقام بالفواصل المصرية، وبيعرض معاينة تربط فيها الأعمدة مرة واحدة ويفتكرها بعد كده.</p>
+    <div class="row">
+      <div class="field" style="flex:1 1 180px">
+        <label data-i18n="imp.broker">الوسيط</label>
+        <select id="sinBroker">
+          <option value="ostoul" data-i18n="broker.ostoul">أسطول</option>
+          <option value="tycoon" data-i18n="broker.tycoon">تايكون</option>
+          <option value="other" data-i18n="broker.other">أخرى</option>
+        </select>
+      </div>
+      <div class="field" style="flex:2 1 260px">
+        <label data-i18n="sin.file">ملف CSV أو Excel</label>
+        <input type="file" id="sheetInput" accept=".csv,.txt,.tsv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onchange="onSheetFile(this)">
+      </div>
+    </div>
+    <div id="sinMsg"></div>
+    <div id="sinMap"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="man.title">إدخال سطر يدوي</h2>
+    <p class="hint" data-i18n="man.hint">للأوراق الممسوحة ضوئيًا أو لو تعذّر استخراج النص: أدخل كل صفقة من الفاتورة هنا.</p>
+    <div class="row">
+      <div class="field"><label data-i18n="col.symbol">الرمز</label><input id="mSymbol" placeholder="COMI"></div>
+      <div class="field"><label data-i18n="col.side">النوع</label>
+        <select id="mSide"><option value="buy" data-i18n="side.buy">شراء</option><option value="sell" data-i18n="side.sell">بيع</option></select>
+      </div>
+      <div class="field"><label data-i18n="col.qty">الكمية</label><input id="mQty" inputmode="decimal" placeholder="1000"></div>
+      <div class="field"><label data-i18n="col.price">السعر</label><input id="mPrice" inputmode="decimal" placeholder="12.50"></div>
+      <div class="field"><label data-i18n="col.commission">العمولة</label><input id="mComm" inputmode="decimal" placeholder="5"></div>
+      <div class="field"><label data-i18n="col.other">رسوم أخرى</label><input id="mOther" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label data-i18n="col.date">التاريخ</label><input id="mDate" type="date"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" onclick="addManual()" data-i18n="btn.add">إضافة السطر</button>
+      <button class="btn small" onclick="fillToday()" data-i18n="btn.today">تاريخ اليوم</button>
+      <button class="btn small" onclick="loadSample()" data-i18n="btn.sample">بيانات تجريبية</button>
+      <button class="btn small danger" onclick="clearAll()" data-i18n="btn.clear">مسح كل البيانات</button>
+    </div>
+    <div id="manualMsg"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0" data-i18n="rows.title">السطور المحمّلة</h2>
+      <div class="row no-print">
+        <button class="btn small" onclick="exportCsv()" data-i18n="btn.csv">تصدير CSV</button>
+        <button class="btn small" onclick="window.print()" data-i18n="btn.print">طباعة / PDF</button>
+      </div>
+    </div>
+    <p class="hint" data-i18n="rows.hint">يمكنك تعديل أي خانة مباشرة. المجاميع تتحدث فورًا.</p>
+    <div id="rowsList"></div>
+    <div id="rowsEmpty" class="msg info" data-i18n="rows.empty">لا توجد سطور بعد. استورد فاتورة أو أدخل سطرًا يدويًا.</div>
+  </div>
+</section>
+
+<section class="page" id="page-analysis">
+  <div class="card">
+    <h2 data-i18n="an.title">الملخص</h2>
+    <div class="cards" id="kpis"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="an.stocks">تحليل كل سهم</h2>
+    <div id="stockCards"></div>
+    <div id="anWarn"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="an.brokers">حسب الوسيط</h2>
+    <div class="tbl-wrap compact">
+      <table id="brokerTable">
+        <thead><tr>
+          <th data-i18n="col.broker">الوسيط</th>
+          <th data-i18n="br.count">عدد الفواتير</th>
+          <th data-i18n="br.turnover">حجم التداول</th>
+          <th data-i18n="br.comm">العمولة</th>
+          <th data-i18n="br.fees">إجمالي الرسوم</th>
+          <th data-i18n="br.rate">نسبة الرسوم</th>
+        </tr></thead>
+        <tbody id="brokerBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-fees">
+  <div class="card">
+    <h2 data-i18n="fee.title">تشريح العمولات</h2>
+    <div class="cards" id="feeKpis"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="fee.rt">تكلفة الدورة الكاملة</h2>
+    <p class="hint" data-i18n="fee.rtHint">ما تدفعه لفتح الصفقة وإغلاقها على نفس القيمة.</p>
+    <div class="tbl-wrap compact">
+      <table id="rtTable">
+        <thead><tr>
+          <th data-i18n="col.broker">الوسيط</th>
+          <th data-i18n="rt.rate">نسبة العمولة</th>
+          <th data-i18n="rt.round">الدورة الكاملة %</th>
+          <th data-i18n="rt.c10">التكلفة على 10,000</th>
+          <th data-i18n="rt.c50">التكلفة على 50,000</th>
+        </tr></thead>
+        <tbody id="rtBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="fee.detail">تفصيل بنود الرسوم</h2>
+    <div class="split">
+      <div id="feeDetail"></div>
+      <div id="feeAudit"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="fee.perStock">العمولات لكل سهم</h2>
+    <div class="tbl-wrap compact">
+      <table id="feeStockTable">
+        <thead><tr>
+          <th data-i18n="col.symbol">الرمز</th>
+          <th data-i18n="fee.comm">عمولة</th>
+          <th data-i18n="fee.other">رسوم أخرى</th>
+          <th data-i18n="fee.all">الإجمالي</th>
+          <th data-i18n="fee.share">نسبتها من التداول</th>
+          <th data-i18n="fee.ofLoss">من الخسارة</th>
+        </tr></thead>
+        <tbody id="feeStockBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-rev">
+  <div class="card">
+    <h2 data-i18n="rev.title">الصفقات العكسية</h2>
+    <p class="hint" data-i18n="rev.hint">شراء وبيع لنفس السهم في نفس الجلسة (أو خلال المدة المحددة في الإعدادات) — وماذا كلّفتك من عمولة وفرق سعر.</p>
+    <div class="cards" id="revKpis"></div>
+  </div>
+  <div class="card">
+    <div id="revList"></div>
+    <div id="revEmpty" class="msg info" data-i18n="rev.empty">لا توجد صفقات عكسية في البيانات الحالية.</div>
+  </div>
+</section>
+
+<section class="page" id="page-stmt">
+  <div class="card no-print">
+    <h2 data-i18n="stmt.title">كشف حساب</h2>
+    <p class="hint" data-i18n="stmt.hint">اختار الوسيط والفترة، ثم اطبع/احفظ PDF أو نزّل CSV يفتح في Excel. كل شيء يتم على الجهاز بدون إنترنت.</p>
+    <div class="row">
+      <div class="field"><label data-i18n="col.broker">الوسيط</label>
+        <select id="stmtBroker" onchange="renderStatement()">
+          <option value="all" data-i18n="stmt.all">كل الوسطاء</option>
+          <option value="ostoul" data-i18n="broker.ostoul">أسطول</option>
+          <option value="tycoon" data-i18n="broker.tycoon">تايكون</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="stmt.from">من تاريخ</label><input id="stmtFrom" type="date" onchange="renderStatement()"></div>
+      <div class="field"><label data-i18n="stmt.to">إلى تاريخ</label><input id="stmtTo" type="date" onchange="renderStatement()"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" onclick="downloadStatementXlsx()" data-i18n="stmt.xlsx">تنزيل Excel (.xlsx)</button>
+      <button class="btn" onclick="downloadStatementCsv()" data-i18n="stmt.csv">تنزيل CSV</button>
+      <button class="btn" onclick="printStatement()" data-i18n="stmt.pdf">طباعة / حفظ PDF</button>
+      <button class="btn small" onclick="renderStatement()" data-i18n="stmt.refresh">تحديث</button>
+    </div>
+    <p class="note" data-i18n="stmt.note">ملف Excel فيه ورقة لكل وسيط بسطور الفواتير زي ما الوسيط بيطبعها، وورقة ملخص بالتحليل والمجاميع، وورقة للصفقات العكسية. الـ PDF بيطلع من نافذة الطباعة («حفظ كـ PDF»). كله على الجهاز بدون إنترنت.</p>
+    <div id="stmtMsg"></div>
+  </div>
+  <div id="stmtView"></div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="card">
+    <h2 data-i18n="set.title">الإعدادات</h2>
+    <div class="row">
+      <div class="field"><label data-i18n="set.rateO">عمولة أسطول %</label><input id="setRateO" inputmode="decimal" value="0.025"></div>
+      <div class="field"><label data-i18n="set.rateT">عمولة تايكون %</label><input id="setRateT" inputmode="decimal" value="0.025"></div>
+      <div class="field"><label data-i18n="set.min">أقل عمولة (جنيه)</label><input id="setMin" inputmode="decimal" value="5"></div>
+      <div class="field"><label data-i18n="set.window">مدة الصفقة العكسية (أيام)</label><input id="setWindow" inputmode="numeric" value="0"></div>
+    </div>
+    <p class="note" data-i18n="set.windowHint">صفر = نفس الجلسة فقط. 1 أو أكثر = تُحتسب أيضًا الصفقة العكسية خلال هذا العدد من الأيام.</p>
+    <h3 data-i18n="set.prices">أسعار حالية لحساب سعر تصفير الخسارة</h3>
+    <p class="hint" data-i18n="set.pricesHint">سطر لكل سهم بالشكل: COMI=82.5 — يُستخدم في حساب سعر التعادل الذي يجعل خسارتك صفرًا.</p>
+    <textarea id="setPrices" style="min-height:90px" placeholder="COMI=82.5&#10;LUTS=0.62"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" onclick="saveSettings()" data-i18n="btn.save">حفظ الإعدادات</button>
+      <button class="btn small" onclick="toggleLang()" data-i18n="btn.lang">تغيير اللغة</button>
+    </div>
+    <div id="setMsg"></div>
+    <p class="note" data-i18n="set.privacy">كل البيانات محفوظة داخل متصفح هاتفك فقط. لا شيء يُرسل إلى أي خادم.</p>
+  </div>
+</section>
+
+<footer data-i18n="foot">محلل فواتير السمسرة — MAS TRADING · CMA</footer>
+</div>
+
+<script>
+/* pdf.js from a public CDN (three mirrors), only for the hosted copy.
+   The downloadable single-file build embeds pdf.js so it works offline. */
+(function(){
+  var CDN=[
+    {s:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', w:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'},
+    {s:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', w:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'},
+    {s:'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js', w:'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}
+  ];
+  var i=0;
+  function next(){
+    if(i>=CDN.length){ window.PDF_LIB_FAILED=true; return; }
+    var c=CDN[i++], s=document.createElement('script');
+    s.src=c.s;
+    s.onload=function(){ try{ pdfjsLib.GlobalWorkerOptions.workerSrc=c.w; window.PDF_LIB_OK=true; }catch(e){} };
+    s.onerror=next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+<script>/* MAS Broker Invoice Engine — pure logic, no DOM. Used by the app and by node tests. */
+(function (root) {
+  'use strict';
+
+  var AR_DIGITS = /[\u0660-\u0669]/g;
+  var FA_DIGITS = /[\u06F0-\u06F9]/g;
+
+  function toAsciiDigits(s) {
+    if (!s) return '';
+    return String(s)
+      .replace(AR_DIGITS, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(FA_DIGITS, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[\u200e\u200f\u202a-\u202e]/g, '');
+  }
+
+  function toNumber(tok) {
+    if (tok == null) return NaN;
+    var t = toAsciiDigits(String(tok)).replace(/[^\d.,\-()]/g, '');
+    if (!t) return NaN;
+    var neg = false;
+    if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1); }
+    t = t.replace(/,/g, '');
+    var v = parseFloat(t);
+    if (isNaN(v)) return NaN;
+    return neg ? -v : v;
+  }
+
+  var SIDE_AR = { 'شراء': 'buy', 'بيع': 'sell', 'ش': 'buy', 'ب': 'sell' };
+  var SIDE_EN = { buy: 'buy', sell: 'sell', purchase: 'buy', sale: 'sell', b: 'buy', s: 'sell' };
+
+  var HEADER_WORDS = [
+    'الكمية', 'كمية', 'السعر', 'سعر', 'العمولة', 'عمولة', 'الاجمالي', 'الإجمالي', 'اجمالي',
+    'إجمالي', 'الدمغة', 'دمغة', 'الضريبة', 'ضريبة', 'البيان', 'بيان', 'الرمز', 'رمز', 'السهم',
+    'اسم', 'التاريخ', 'تاريخ', 'الرصيد', 'رصيد', 'قيمة', 'القيمة', 'نوع', 'العملية', 'رقم',
+    'qty', 'quantity', 'price', 'commission', 'total', 'stamp', 'tax', 'symbol', 'stock',
+    'date', 'amount', 'value', 'side', 'type', 'balance', 'name', 'no', 'serial'
+  ];
+
+  function norm(s) { return toAsciiDigits(String(s || '')).toLowerCase().trim(); }
+
+  function isHeaderLine(line) {
+    var l = norm(line);
+    var hits = 0;
+    for (var i = 0; i < HEADER_WORDS.length; i++) {
+      if (l.indexOf(HEADER_WORDS[i]) !== -1) hits++;
+    }
+    return hits >= 3 && !detectSide(line);
+  }
+
+  function detectSide(line) {
+    var l = String(line || '');
+    var m = l.match(/(?:^|[\s\(\[\|])(شراء|بيع)(?=[\s\)\]\|\d]|$)/);
+    if (m) return SIDE_AR[m[1]];
+    m = l.match(/(?:^|[\s\(\[\|])(ش|ب)(?=[\s\)\]\|\d]|$)/);
+    if (m) return SIDE_AR[m[1]];
+    m = l.match(/\b(buy|sell|purchase|sale)\b/i);
+    if (m) return SIDE_EN[m[1].toLowerCase()];
+    return null;
+  }
+
+  function detectDate(line) {
+    var l = toAsciiDigits(String(line || ''));
+    var m = l.match(/(\d{1,4})[\/\-.](\d{1,2})[\/\-.](\d{1,4})/);
+    if (!m) return null;
+    var a = parseInt(m[1], 10), b = parseInt(m[2], 10), c = parseInt(m[3], 10);
+    var y, mo, d;
+    if (m[1].length === 4) { y = a; mo = b; d = c; }
+    else { d = a; mo = b; y = c; if (y < 100) y += 2000; }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return y + '-' + pad2(mo) + '-' + pad2(d);
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  var STOP_SYMBOLS = { 'EGP': 1, 'USD': 1, 'PDF': 1, 'VAT': 1, 'THE': 1, 'AND': 1, 'TOTAL': 1, 'BUY': 1, 'SELL': 1, 'CNY': 1, 'EUR': 1, 'SAR': 1, 'AED': 1 };
+
+  function detectSymbol(line) {
+    var l = toAsciiDigits(String(line || ''));
+    // Latin ticker like COMI, LUTS, GTWL
+    var re = /\b([A-Z]{3,6})\b/g, m, cand = null;
+    while ((m = re.exec(l))) {
+      if (!STOP_SYMBOLS[m[1]]) { cand = m[1]; break; }
+    }
+    if (cand) return cand;
+    // Arabic company name token
+    var ar = l.match(/[\u0621-\u064A][\u0621-\u064A\s]{1,40}/);
+    if (ar) {
+      var words = ar[0].trim().split(/\s+/).filter(function (w) {
+        return w.length > 1 && HEADER_WORDS.indexOf(w) === -1 && ['شركة', 'الشركة'].indexOf(w) === -1;
+      });
+      if (words.length) return words.slice(0, 3).join(' ');
+    }
+    return null;
+  }
+
+  function numbersIn(line) {
+    var l = toAsciiDigits(String(line || ''));
+    // strip date-like tokens so they do not become quantity/price
+    l = l.replace(/\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{1,4}/g, ' ');
+    var re = /\d[\d,]*(?:\.\d+)?/g, out = [], m;
+    while ((m = re.exec(l))) {
+      var v = toNumber(m[0]);
+      if (!isNaN(v)) out.push(v);
+    }
+    return out;
+  }
+
+  /* Parse free text (PDF text layer, copy-paste from a viewer) into candidate rows. */
+  function parseLines(text, opts) {
+    opts = opts || {};
+    var lines = String(text || '').split(/\r?\n/);
+    var rows = [], warnings = [];
+    var carryDate = null, carryBroker = opts.broker || null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (/ostoul|أسطول|اسطول/i.test(line)) { carryBroker = 'ostoul'; continue; }
+      if (/tycoon|تايكون|تاي كون/i.test(line)) { carryBroker = 'tycoon'; continue; }
+      var d = detectDate(line);
+      if (d && numbersIn(line.replace(/\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{1,4}/g, '')).length < 3) { carryDate = d; continue; }
+      if (isHeaderLine(line)) continue;
+      var side = detectSide(line);
+      var nums = numbersIn(line);
+      if (!side || nums.length < 2) continue;
+      var symbol = detectSymbol(line);
+      var qty = null, price = null, commission = null, other = 0;
+      // choose qty as the first integer-ish number, price as first decimal > 1 after it
+      for (var k = 0; k < nums.length; k++) {
+        if (qty === null && nums[k] > 0 && Math.abs(nums[k] - Math.round(nums[k])) < 1e-9 && nums[k] < 1e7) { qty = nums[k]; continue; }
+        if (qty !== null && price === null && nums[k] > 0) { price = nums[k]; continue; }
+        if (price !== null && commission === null) { commission = nums[k]; continue; }
+        if (commission !== null) { other += Math.abs(nums[k]); }
+      }
+      if (qty === null || price === null || qty <= 0 || price <= 0) {
+        warnings.push({ line: i + 1, text: line, reason: 'missing_qty_or_price' });
+        continue;
+      }
+      rows.push({
+        symbol: symbol || '—',
+        side: side,
+        qty: qty,
+        price: price,
+        commission: commission == null ? 0 : Math.abs(commission),
+        otherFees: Math.abs(other),
+        date: d || carryDate || opts.date || '',
+        broker: carryBroker || opts.broker || 'ostoul',
+        source: 'text'
+      });
+    }
+    if (!rows.length) warnings.push({ line: 0, text: '', reason: 'no_rows_found' });
+    return { rows: rows, warnings: warnings };
+  }
+
+  /* Parse tab separated / comma separated text with an optional header row. */
+  function parseTabular(text, opts) {
+    opts = opts || {};
+    var raw = String(text || '').replace(/\r/g, '');
+    var lines = raw.split('\n').filter(function (l) { return l.trim(); });
+    if (!lines.length) return { rows: [], warnings: [{ line: 0, text: '', reason: 'no_rows_found' }] };
+    var sep = lines[0].indexOf('\t') !== -1 ? '\t' : (lines[0].split(';').length > lines[0].split(',').length ? ';' : ',');
+    var cells = function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ''); }); };
+    var head = cells(lines[0]);
+    var map = mapHeader(head);
+    var start = 0;
+    if (map.qty !== -1 && map.price !== -1) start = 1;
+    else map = { symbol: 0, side: 1, qty: 2, price: 3, commission: 4, other: 5, date: 6 };
+    var rows = [], warnings = [];
+    for (var i = start; i < lines.length; i++) {
+      var c = cells(lines[i]);
+      var get = function (k) { var ix = map[k]; return ix != null && ix >= 0 && ix < c.length ? c[ix] : ''; };
+      var side = detectSide(get('side')) || detectSide(lines[i]);
+      var qty = toNumber(get('qty')), price = toNumber(get('price'));
+      if (!side || isNaN(qty) || isNaN(price) || qty <= 0 || price <= 0) {
+        warnings.push({ line: i + 1, text: lines[i], reason: 'unparsed' });
+        continue;
+      }
+      var other = 0;
+      ['other', 'tax', 'stamp'].forEach(function (k) { var v = toNumber(get(k)); if (!isNaN(v)) other += Math.abs(v); });
+      rows.push({
+        symbol: (get('symbol') || detectSymbol(lines[i]) || '—').toUpperCase(),
+        side: side, qty: qty, price: price,
+        commission: Math.abs(toNumber(get('commission')) || 0),
+        otherFees: other,
+        date: detectDate(get('date')) || opts.date || '',
+        broker: detectBroker(get('broker') || lines[i]) || opts.broker || 'ostoul',
+        source: 'table'
+      });
+    }
+    if (!rows.length) warnings.push({ line: 0, text: '', reason: 'no_rows_found' });
+    return { rows: rows, warnings: warnings };
+  }
+
+  function mapHeader(head) {
+    var keys = {
+      symbol: ['symbol', 'stock', 'ticker', 'رمز', 'السهم', 'الورقة', 'code'],
+      side: ['side', 'type', 'operation', 'نوع', 'العملية', 'عملية'],
+      qty: ['qty', 'quantity', 'الكمية', 'كمية', 'عدد'],
+      price: ['price', 'السعر', 'سعر'],
+      commission: ['commission', 'عمولة', 'العمولة'],
+      other: ['fees', 'other', 'رسوم', 'أخرى', 'اخرى'],
+      tax: ['tax', 'ضريبة', 'الضريبة'],
+      stamp: ['stamp', 'دمغة', 'الدمغة'],
+      date: ['date', 'التاريخ', 'تاريخ'],
+      broker: ['broker', 'الوسيط', 'وسيط', 'الشركة']
+    };
+    var out = {};
+    Object.keys(keys).forEach(function (k) {
+      out[k] = -1;
+      for (var i = 0; i < head.length; i++) {
+        var h = norm(head[i]);
+        for (var j = 0; j < keys[k].length; j++) {
+          if (h === norm(keys[k][j]) || h.indexOf(norm(keys[k][j])) !== -1) { out[k] = i; break; }
+        }
+        if (out[k] !== -1) break;
+      }
+    });
+    return out;
+  }
+
+  function detectBroker(text) {
+    var t = norm(text);
+    if (/ostoul|أسطول|اسطول|asfal/.test(t)) return 'ostoul';
+    if (/tycoon|تايكون|تایکون|tycoonsecurities/.test(t)) return 'tycoon';
+    return null;
+  }
+
+  /* ---------- computation ---------- */
+  function rowValue(r) { return r.value != null && r.value > 0 ? r.value : r.qty * r.price; }
+  function rowFees(r) { return (r.commission || 0) + (r.otherFees || 0); }
+
+  function compute(rows, settings) {
+    settings = settings || {};
+    var rates = settings.rates || {};
+    var revWindow = settings.revWindow == null ? 0 : settings.revWindow;
+    var prices = settings.prices || {};
+
+    var clean = (rows || []).filter(function (r) { return r && r.qty > 0 && r.price > 0; });
+
+    var totals = {
+      count: clean.length, buyQty: 0, sellQty: 0, buyValue: 0, sellValue: 0,
+      commission: 0, otherFees: 0, fees: 0, grossPnl: 0, netPnl: 0, feeDrag: 0
+    };
+
+    var byStock = {};
+    clean.forEach(function (r) {
+      var s = byStock[r.symbol] || (byStock[r.symbol] = {
+        symbol: r.symbol, name: r.name || '', buyQty: 0, sellQty: 0, buyValue: 0, sellValue: 0,
+        buyFees: 0, sellFees: 0, commission: 0, otherFees: 0, count: 0, brokers: {}
+      });
+      s.count++;
+      s.brokers[r.broker || 'ostoul'] = 1;
+      s.commission += r.commission || 0;
+      s.otherFees += r.otherFees || 0;
+      var v = rowValue(r), f = rowFees(r);
+      if (r.side === 'buy') { s.buyQty += r.qty; s.buyValue += v; s.buyFees += f; totals.buyQty += r.qty; totals.buyValue += v; }
+      else { s.sellQty += r.qty; s.sellValue += v; s.sellFees += f; totals.sellQty += r.qty; totals.sellValue += v; }
+      totals.commission += r.commission || 0;
+      totals.otherFees += r.otherFees || 0;
+      totals.fees += f;
+    });
+
+    var stocks = Object.keys(byStock).map(function (k) {
+      var s = byStock[k];
+      s.avgBuyPrice = s.buyQty ? s.buyValue / s.buyQty : 0;
+      s.avgBuyCost = s.buyQty ? (s.buyValue + s.buyFees) / s.buyQty : 0;
+      s.avgSellPrice = s.sellQty ? s.sellValue / s.sellQty : 0;
+      s.netSellPerShare = s.sellQty ? (s.sellValue - s.sellFees) / s.sellQty : 0;
+      s.matchedQty = Math.min(s.buyQty, s.sellQty);
+      s.openQty = s.buyQty - s.sellQty;
+      s.openCost = s.openQty > 0 ? s.openQty * s.avgBuyCost : 0;
+      s.grossPnl = s.matchedQty ? s.matchedQty * (s.avgSellPrice - s.avgBuyPrice) : 0;
+      s.netPnl = s.matchedQty ? s.matchedQty * (s.netSellPerShare - s.avgBuyCost) : 0;
+      s.feeDrag = s.grossPnl - s.netPnl;
+      s.fees = s.buyFees + s.sellFees;
+      s.turnover = s.buyValue + s.sellValue;
+      s.feeRate = s.turnover ? s.fees / s.turnover : 0;
+      s.sellFeeRate = s.sellValue ? s.sellFees / s.sellValue : (rates[s.firstBroker || 'ostoul'] || 0) / 100;
+      s.breakEven = s.sellFeeRate < 1 ? s.avgBuyCost / (1 - s.sellFeeRate) : s.avgBuyCost;
+      var cur = prices[s.symbol];
+      if (cur > 0 && s.openQty > 0) {
+        var loss = Math.min(0, s.netPnl);
+        s.zeroLossPrice = cur + (-loss) / s.openQty;
+        s.currentPrice = cur;
+        s.openPnl = (cur - s.avgBuyCost) * s.openQty;
+      } else {
+        s.zeroLossPrice = null; s.currentPrice = cur > 0 ? cur : null; s.openPnl = null;
+      }
+      s.hasUnmatchedSell = s.sellQty > s.buyQty;
+      return s;
+    }).sort(function (a, b) { return b.fees - a.fees; });
+
+    stocks.forEach(function (s) {
+      totals.grossPnl += s.grossPnl;
+      totals.netPnl += s.netPnl;
+      totals.feeDrag += s.feeDrag;
+    });
+
+    var brokers = {};
+    clean.forEach(function (r) {
+      var b = brokers[r.broker || 'ostoul'] || (brokers[r.broker || 'ostoul'] = {
+        broker: r.broker || 'ostoul', count: 0, turnover: 0, commission: 0, otherFees: 0, fees: 0,
+        buyValue: 0, sellValue: 0, auditFlags: 0
+      });
+      b.count++;
+      b.turnover += rowValue(r);
+      b.commission += r.commission || 0;
+      b.otherFees += r.otherFees || 0;
+      b.fees += rowFees(r);
+      if (r.side === 'buy') b.buyValue += rowValue(r); else b.sellValue += rowValue(r);
+    });
+    var brokerList = Object.keys(brokers).map(function (k) {
+      var b = brokers[k];
+      b.feeRate = b.turnover ? b.fees / b.turnover : 0;
+      var rate = rates[b.broker];
+      b.expectedCommission = null;
+      if (rate != null && rate > 0) {
+        b.expectedCommission = 0;
+        clean.filter(function (r) { return (r.broker || 'ostoul') === b.broker; }).forEach(function (r) {
+          b.expectedCommission += Math.max(settings.minCommission != null ? settings.minCommission : 5, rowValue(r) * rate / 100);
+        });
+        b.commissionDiff = b.commission - b.expectedCommission;
+        b.auditFlags = Math.abs(b.commissionDiff) > Math.max(1, b.expectedCommission * 0.02) ? 1 : 0;
+      }
+      return b;
+    }).sort(function (a, b) { return b.fees - a.fees; });
+
+    // round-trip cost: commission+stamp on buying and selling the same value
+    var rt = brokerList.map(function (b) {
+      var rate = (rates[b.broker] != null ? rates[b.broker] : 0.025) / 100;
+      var minC = settings.minCommission != null ? settings.minCommission : 5;
+      var stampRate = b.turnover ? b.otherFees / b.turnover : 0;
+      return {
+        broker: b.broker,
+        ratePct: rate * 100,
+        oneSidePct: (rate + stampRate) * 100,
+        roundTripPct: (rate * 2 + stampRate * 2) * 100,
+        costOn10k: Math.max(minC, 10000 * rate) * 2 + 10000 * stampRate * 2,
+        costOn50k: Math.max(minC, 50000 * rate) * 2 + 50000 * stampRate * 2
+      };
+    });
+
+    var reverses = detectReverses(clean, revWindow);
+
+    return {
+      totals: totals, stocks: stocks, brokers: brokerList, roundTrip: rt, reverses: reverses,
+      warnings: clean.length ? [] : ['no_rows']
+    };
+  }
+
+  function dayDiff(a, b) {
+    if (!a || !b) return 0;
+    var A = new Date(a + 'T00:00:00Z').getTime(), B = new Date(b + 'T00:00:00Z').getTime();
+    if (isNaN(A) || isNaN(B)) return 0;
+    return Math.abs(A - B) / 86400000;
+  }
+
+  /* Reverse trades: same stock bought and sold on the same session (or within revWindow days). */
+  function detectReverses(rows, revWindow) {
+    revWindow = revWindow == null ? 0 : revWindow;
+    var groups = {};
+    rows.forEach(function (r) {
+      var key = r.symbol;
+      (groups[key] = groups[key] || []).push(r);
+    });
+    var out = [];
+    Object.keys(groups).forEach(function (sym) {
+      var list = groups[sym];
+      // pair buys and sells greedily, nearest date first
+      var buys = list.filter(function (r) { return r.side === 'buy'; }).map(function (r) { return { r: r, qty: r.qty }; });
+      var sells = list.filter(function (r) { return r.side === 'sell'; }).map(function (r) { return { r: r, qty: r.qty }; });
+      buys.sort(function (a, b) { return String(a.r.date).localeCompare(String(b.r.date)); });
+      sells.sort(function (a, b) { return String(a.r.date).localeCompare(String(b.r.date)); });
+      var bi = 0, si = 0;
+      while (bi < buys.length && si < sells.length) {
+        var B = buys[bi], S = sells[si];
+        var gap = dayDiff(B.r.date, S.r.date);
+        if (gap > revWindow) {
+          // advance the older one
+          if (String(B.r.date) <= String(S.r.date)) bi++; else si++;
+          continue;
+        }
+        var q = Math.min(B.qty, S.qty);
+        if (q > 0) {
+          var buyFeePer = (B.r.commission + B.r.otherFees) / B.r.qty;
+          var sellFeePer = (S.r.commission + S.r.otherFees) / S.r.qty;
+          var fees = q * (buyFeePer + sellFeePer);
+          var priceDiff = S.r.price - B.r.price;
+          var gross = q * priceDiff;
+          out.push({
+            symbol: sym,
+            buyDate: B.r.date, sellDate: S.r.date,
+            qty: q, buyPrice: B.r.price, sellPrice: S.r.price,
+            sameDay: gap === 0,
+            gapDays: gap,
+            brokerBuy: B.r.broker, brokerSell: S.r.broker,
+            priceDiff: priceDiff,
+            grossPnl: gross,
+            fees: fees,
+            netPnl: gross - fees,
+            direction: gap === 0 ? 'same_session' : (String(B.r.date) <= String(S.r.date) ? 'buy_then_sell' : 'sell_then_buy')
+          });
+        }
+        B.qty -= q; S.qty -= q;
+        if (B.qty <= 1e-9) bi++;
+        if (S.qty <= 1e-9) si++;
+      }
+    });
+    out.sort(function (a, b) { return a.symbol.localeCompare(b.symbol) || String(a.buyDate).localeCompare(String(b.buyDate)); });
+    var summary = { count: out.length, sameDay: 0, qty: 0, grossPnl: 0, fees: 0, netPnl: 0 };
+    out.forEach(function (r) {
+      summary.qty += r.qty; summary.grossPnl += r.grossPnl; summary.fees += r.fees; summary.netPnl += r.netPnl;
+      if (r.sameDay) summary.sameDay++;
+    });
+    return { pairs: out, summary: summary };
+  }
+
+  /* ---------- invoice-document parser (أسطول / تايكون, Crystal Reports layout) ---------- */
+  function isNumTok(t) {
+    var s = toAsciiDigits(String(t || '')).replace(/[\s]/g, '');
+    return /^\(?[\d][\d,]*(?:\.\d+)?\)?$/.test(s);
+  }
+
+  function splitTokens(line) {
+    if (!/\d/.test(line) || !/\s/.test(line)) return [line];
+    if (/\d[\/\-.]\d/.test(line)) return [line];
+    var m = line.match(/^(.*?[^\d\s])\s+(\d[\d,]*(?:\.\d+)?)$/);
+    if (m) return [m[1].trim(), m[2]];
+    m = line.match(/^(\d[\d,]*(?:\.\d+)?)\s+([^\d].*)$/);
+    if (m) return [m[1], m[2].trim()];
+    return [line];
+  }
+
+  function pagesOf(text) {
+    return String(text || '').split(/\f/).map(function (p) {
+      var out = [];
+      p.split(/\r?\n/).forEach(function (l) {
+        l = l.replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim();
+        if (!l) return;
+        l.split(/\t+/).forEach(function (part) {
+          part = part.trim();
+          if (!part) return;
+          splitTokens(part).forEach(function (x) { out.push(x); });
+        });
+      });
+      return out;
+    });
+  }
+
+  function numNear(tokens, matcher, win, maxVal) {
+    win = win || 5;
+    var test = typeof matcher === 'function' ? matcher : function (t) { return matcher.test(t); };
+    for (var i = 0; i < tokens.length; i++) {
+      if (!test(tokens[i])) continue;
+      for (var j = i + 1; j < Math.min(tokens.length, i + win); j++) {
+        if (isNumTok(tokens[j])) {
+          var v = toNumber(tokens[j]);
+          if (maxVal != null && v > maxVal) continue;
+          return v;
+        }
+      }
+      for (var k = i - 1; k >= Math.max(0, i - 3); k--) {
+        if (isNumTok(tokens[k])) {
+          var v2 = toNumber(tokens[k]);
+          if (maxVal != null && v2 > maxVal) continue;
+          return v2;
+        }
+      }
+    }
+    return null;
+  }
+
+  function textNear(tokens, re) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (re.test(tokens[i])) {
+        for (var j = i + 1; j < Math.min(tokens.length, i + 3); j++) {
+          if (!isNumTok(tokens[j]) && tokens[j].length > 1) return tokens[j];
+        }
+      }
+    }
+    return null;
+  }
+
+  function findTriples(tokens) {
+    var nums = [];
+    tokens.forEach(function (t) { if (isNumTok(t)) nums.push(toNumber(t)); });
+    var out = [];
+    for (var a = 0; a < nums.length; a++) {
+      var q = nums[a];
+      if (!(q >= 5) || Math.abs(q - Math.round(q)) > 1e-9 || q > 5e7) continue;
+      for (var b = 0; b < nums.length; b++) {
+        if (b === a) continue;
+        var p = nums[b];
+        if (!(p >= 0.05) || p > 1e6) continue;
+        var prod = q * p;
+        for (var c = 0; c < nums.length; c++) {
+          if (c === a || c === b) continue;
+          var v = nums[c];
+          if (!(v >= 200)) continue;
+          var diff = Math.abs(prod - v);
+          if (diff <= Math.max(2, v * 0.06)) out.push({ qty: q, price: p, value: v, mismatch: diff / v });
+        }
+      }
+    }
+    return out;
+  }
+
+  function pickTriple(cands, side, fees, total) {
+    if (!cands.length) return null;
+    var scored = cands.map(function (c) {
+      var exp = side === 'buy' ? c.value + fees : c.value - fees;
+      var recon = total != null && Math.abs(total - exp) <= Math.max(0.05, exp * 0.0005);
+      return { c: c, recon: recon ? 1 : 0, score: (recon ? 1e12 : 0) - c.mismatch * 1e8 + c.qty };
+    });
+    scored.sort(function (x, y) { return y.score - x.score; });
+    return scored[0].c;
+  }
+
+  /* Returns { rows, pages, warnings } from the text of a batch of broker invoices. */
+  function parseInvoiceDoc(text, opts) {
+    opts = opts || {};
+    var pages = pagesOf(text);
+    var rows = [], warnings = [], parsedPages = 0;
+    pages.forEach(function (tokens, pi) {
+      if (!tokens.length) return;
+      var joined = tokens.join(' ');
+      if (!/فاتورة/.test(joined) && !/\.CA/.test(joined)) return;
+      var sm = joined.match(/فاتورة\s*(شراء|بيع)/) || joined.match(/(شراء|بيع)\s*فاتورة/);
+      var side = sm ? (sm[1] === 'بيع' ? 'sell' : 'buy') : null;
+      if (!side) { warnings.push({ page: pi + 1, reason: 'no_side' }); return; }
+      var tick = joined.match(/([A-Z][A-Z0-9]{1,7})\.CA/);
+      var services = numNear(tokens, /الخدمات/);
+      var total = numNear(tokens, /الفاتورة/);
+      var feeCap = services != null ? services * 1.5 + 5 : 5000;
+      var commission = numNear(tokens, /^عمول/, 5, feeCap);
+      var triple = pickTriple(findTriples(tokens), side, services == null ? 0 : services, total);
+      if (triple && triple.mismatch > 0.005) { triple.printedPrice = triple.price; triple.price = triple.value / triple.qty; }
+      if (!triple) { warnings.push({ page: pi + 1, reason: 'no_qty_price' }); return; }
+      var fees = services != null ? services : null;
+      if (fees == null && commission != null) fees = commission;
+      if (fees == null) fees = 0;
+      var expectedTotal = side === 'buy' ? triple.value + fees : triple.value - fees;
+      var reconciled = total != null ? Math.abs(total - expectedTotal) <= Math.max(0.05, expectedTotal * 0.0005) : false;
+      var other = fees - (commission || 0);
+      if (other < -0.01) other = 0;
+      rows.push({
+        symbol: (tick ? tick[1] : '—'),
+        name: textNear(tokens, /الورقة/) || '',
+        side: side,
+        qty: triple.qty,
+        price: triple.price,
+        value: triple.value,
+        commission: commission == null ? 0 : Math.abs(commission),
+        otherFees: Math.abs(other),
+        feeDetail: {
+          custody: numNear(tokens, /مركز[ىي]/, 5, feeCap),
+          exchange: numNear(tokens, function (tk) { return /بورصة/.test(tk) && !/المصرية/.test(tk); }, 5, feeCap),
+          clearing: numNear(tokens, /مقاص/, 5, feeCap),
+          risk: numNear(tokens, /تأمين/, 5, feeCap),
+          authority: numNear(tokens, /هيئ[هة]/, 5, feeCap),
+          stamp: numNear(tokens, /دمغ/, 5, feeCap)
+        },
+        servicesTotal: fees,
+        invoiceTotal: total,
+        reconciled: reconciled,
+        invoiceNo: (function () {
+          for (var i = 0; i < tokens.length; i++) {
+            if (/^رقم\s*الم/.test(tokens[i]) && isNumTok(tokens[i + 1])) return tokens[i + 1];
+          }
+          return '';
+        })(),
+        date: (function () {
+          for (var i = 0; i < tokens.length; i++) {
+            if (/التنفيذ/.test(tokens[i])) {
+              for (var j = Math.max(0, i - 3); j < Math.min(tokens.length, i + 4); j++) {
+                var d = detectDate(tokens[j]); if (d) return d;
+              }
+            }
+          }
+          var any = detectDate(joined); return any || opts.date || '';
+        })(),
+        broker: detectBroker(joined) || opts.broker || 'ostoul',
+        source: 'pdf'
+      });
+      parsedPages++;
+    });
+    if (!rows.length) warnings.push({ page: 0, reason: 'no_invoices_found' });
+    return { rows: rows, pages: pages.length, parsedPages: parsedPages, warnings: warnings };
+  }
+
+  var api = {
+    parseInvoiceDoc: parseInvoiceDoc,
+    toAsciiDigits: toAsciiDigits, toNumber: toNumber, parseLines: parseLines, parseTabular: parseTabular,
+    detectSide: detectSide, detectDate: detectDate, detectSymbol: detectSymbol, detectBroker: detectBroker,
+    compute: compute, detectReverses: detectReverses
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.MASEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* ===== MAS XLSX: minimal reader/writer for .xlsx with no external libraries =====
+   write(): real OOXML workbook (frozen header row, column widths, number formats)
+   read(): unzip (store or deflate via DecompressionStream) + sheet XML -> rows
+*/
+(function (root) {
+  'use strict';
+
+  /* ---------- crc32 + store-only zip ---------- */
+  var CRCT = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function enc(s) { return new TextEncoder().encode(s); }
+  function cat(list) {
+    var n = 0, i; for (i = 0; i < list.length; i++) n += list[i].length;
+    var out = new Uint8Array(n), o = 0;
+    for (i = 0; i < list.length; i++) { out.set(list[i], o); o += list[i].length; }
+    return out;
+  }
+  function u16(v) { return [v & 255, (v >> 8) & 255]; }
+  function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255]; }
+
+  function zip(files) {
+    var local = [], central = [], offset = 0;
+    var DOSDATE = 0x21, DOSTIME = 0; /* 1980-01-01 */
+    files.forEach(function (f) {
+      var name = enc(f.name), data = f.data, crc = crc32(data);
+      var lh = [].concat([0x50, 0x4b, 0x03, 0x04], u16(20), u16(0), u16(8), u16(DOSTIME), u16(DOSDATE), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      local.push(new Uint8Array(lh), name, data);
+      var ch = [].concat([0x50, 0x4b, 0x01, 0x02], u16(20), u16(20), u16(8), u16(0), u16(DOSTIME), u16(DOSDATE), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+      central.push(new Uint8Array(ch), name);
+      offset += lh.length + name.length + data.length;
+    });
+    var csize = 0; central.forEach(function (c) { csize += c.length; });
+    var end = [].concat([0x50, 0x4b, 0x05, 0x06], u16(0), u16(0), u16(files.length), u16(files.length), u32(csize), u32(offset), u16(0));
+    return cat(local.concat(central, [new Uint8Array(end)]));
+  }
+
+  async function inflateRaw(data) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('no-inflate');
+    var ds = new DecompressionStream('deflate-raw');
+    var stream = new Blob([data]).stream().pipeThrough(ds);
+    var ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+
+  async function unzip(buf) {
+    var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    var eocd = -1, i;
+    for (i = u8.length - 22; i >= 0 && i > u8.length - 22 - 65558; i--) {
+      if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('not a zip/xlsx file');
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var count = dv.getUint16(eocd + 10, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    var out = {}, p = cdOff;
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var csize = dv.getUint32(p + 20, true);
+      var nlen = dv.getUint16(p + 28, true);
+      var elen = dv.getUint16(p + 30, true);
+      var clen = dv.getUint16(p + 32, true);
+      var lho = dv.getUint32(p + 42, true);
+      var name = new TextDecoder('utf-8').decode(u8.subarray(p + 46, p + 46 + nlen));
+      var lnlen = dv.getUint16(lho + 26, true), lelen = dv.getUint16(lho + 28, true);
+      var dstart = lho + 30 + lnlen + lelen;
+      var raw = u8.subarray(dstart, dstart + csize);
+      out[name] = { method: method, data: raw };
+      p += 46 + nlen + elen + clen;
+    }
+    return {
+      names: function () { return Object.keys(out); },
+      has: function (n) { return !!out[n]; },
+      async text(n) {
+        var e = out[n]; if (!e) return null;
+        var bytes = e.method === 8 ? await inflateRaw(e.data) : e.data;
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+    };
+  }
+
+  /* ---------- xml helpers ---------- */
+  function xesc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+  }
+  function xun(s) {
+    return String(s == null ? '' : s)
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+      .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+      .replace(/&amp;/g, '&');
+  }
+  function colName(i) {
+    var s = '';
+    i = i + 1;
+    while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+
+  /* ---------- styles ---------- */
+  /* style ids used by writers */
+  var ST = { text: 0, head: 1, money: 2, qty: 3, price: 4, totalMoney: 5, boldText: 6, pct: 7, date: 8, title: 9, plain: 10, note: 11 };
+
+  function stylesXml() {
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      + '<numFmts count="4">'
+      + '<numFmt numFmtId="164" formatCode="#,##0.00"/>'
+      + '<numFmt numFmtId="165" formatCode="#,##0.0000"/>'
+      + '<numFmt numFmtId="166" formatCode="#,##0"/>'
+      + '<numFmt numFmtId="167" formatCode="0.000%"/>'
+      + '</numFmts>'
+      + '<fonts count="4">'
+      + '<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>'
+      + '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>'
+      + '<font><b/><sz val="14"/><name val="Calibri"/><family val="2"/></font>'
+      + '<font><sz val="9"/><color rgb="FF666666"/><name val="Calibri"/><family val="2"/></font>'
+      + '</fonts>'
+      + '<fills count="4">'
+      + '<fill><patternFill patternType="none"/></fill>'
+      + '<fill><patternFill patternType="gray125"/></fill>'
+      + '<fill><patternFill patternType="solid"><fgColor rgb="FFF2D98B"/><bgColor indexed="64"/></patternFill></fill>'
+      + '<fill><patternFill patternType="solid"><fgColor rgb="FFFBF3D6"/><bgColor indexed="64"/></patternFill></fill>'
+      + '</fills>'
+      + '<borders count="2">'
+      + '<border><left/><right/><top/><bottom/><diagonal/></border>'
+      + '<border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border>'
+      + '</borders>'
+      + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + '<cellXfs count="12">'
+      + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>' /* 0 text */
+      + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' /* 1 head */
+      + '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' /* 2 money */
+      + '<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' /* 3 qty */
+      + '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' /* 4 price */
+      + '<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' /* 5 total money */
+      + '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>' /* 6 bold text */
+      + '<xf numFmtId="167" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' /* 7 pct */
+      + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' /* 8 date */
+      + '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>' /* 9 title */
+      + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"><alignment vertical="center"/></xf>' /* 10 plain */
+      + '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center" wrapText="1"/></xf>' /* 11 note */
+      + '</cellXfs>'
+      + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+      + '</styleSheet>';
+  }
+
+  /* ---------- sheet xml ---------- */
+  function cellXml(ref, val, style) {
+    if (val === null || val === undefined || val === '') return '<c r="' + ref + '" s="' + style + '"/>';
+    if (typeof val === 'number' && isFinite(val)) {
+      var v = Math.round(val * 1e6) / 1e6;
+      return '<c r="' + ref + '" s="' + style + '"><v>' + v + '</v></c>';
+    }
+    return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + xesc(val) + '</t></is></c>';
+  }
+
+  /* sheet: {name, rows:[[{v,s}] or raw values], widths:[...], freeze:1, rtl:bool, autoFilter:bool} */
+  function sheetXml(sheet) {
+    var rows = sheet.rows || [], out = [];
+    var maxCols = 0;
+    rows.forEach(function (r) { if (r.length > maxCols) maxCols = r.length; });
+    var cols = '';
+    var widths = sheet.widths || [];
+    if (widths.length) {
+      var parts = [];
+      for (var c = 0; c < widths.length; c++) {
+        if (!widths[c]) continue;
+        parts.push('<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + widths[c] + '" customWidth="1"/>');
+      }
+      if (parts.length) cols = '<cols>' + parts.join('') + '</cols>';
+    }
+    var freeze = sheet.freeze ? 1 : 0;
+    var views = '<sheetViews><sheetView workbookViewId="0"' + (sheet.rtl ? ' rightToLeft="1"' : '') + '>'
+      + (freeze ? '<pane ySplit="' + freeze + '" topLeftCell="A' + (freeze + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (freeze + 1) + '" sqref="A' + (freeze + 1) + '"/>' : '')
+      + '</sheetView></sheetViews>';
+    rows.forEach(function (row, ri) {
+      var cells = [];
+      for (var ci = 0; ci < row.length; ci++) {
+        var cell = row[ci];
+        if (cell === null || cell === undefined) continue;
+        if (typeof cell === 'object' && !(cell instanceof Date)) {
+          if (cell.v === null || cell.v === undefined || cell.v === '') continue;
+          cells.push(cellXml(colName(ci) + (ri + 1), cell.v, cell.s == null ? ST.text : cell.s));
+        } else {
+          cells.push(cellXml(colName(ci) + (ri + 1), cell, ST.text));
+        }
+      }
+      out.push('<row r="' + (ri + 1) + '">' + cells.join('') + '</row>');
+    });
+    var af = '';
+    if (sheet.autoFilter && rows.length > 1) {
+      af = '<autoFilter ref="A1:' + colName(maxCols - 1) + rows.length + '"/>';
+    }
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      + '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+      + views + '<sheetFormatPr defaultRowHeight="15"/>' + cols
+      + '<sheetData>' + out.join('') + '</sheetData>' + af
+      + '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'
+      + '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'
+      + '</worksheet>';
+  }
+
+  function workbookFiles(sheets) {
+    var files = [];
+    var ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+      '<Default Extension="xml" ContentType="application/xml"/>',
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'];
+    var wbSheets = [], rels = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'];
+    sheets.forEach(function (s, i) {
+      ct.push('<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+      wbSheets.push('<sheet name="' + xesc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>');
+      rels.push('<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>');
+      files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: enc(sheetXml(s)) });
+    });
+    ct.push('</Types>');
+    rels.push('<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+    rels.push('</Relationships>');
+    files.unshift({ name: '[Content_Types].xml', data: enc(ct.join('')) });
+    files.push({ name: '_rels/.rels', data: enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') });
+    files.push({ name: 'xl/workbook.xml', data: enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + wbSheets.join('') + '</sheets></workbook>') });
+    files.push({ name: 'xl/_rels/workbook.xml.rels', data: enc(rels.join('')) });
+    files.push({ name: 'xl/styles.xml', data: enc(stylesXml()) });
+    return files;
+  }
+
+  function write(sheets) {
+    return zip(workbookFiles(sheets));
+  }
+
+  function download(filename, sheets) {
+    var bytes = write(sheets);
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    return bytes.length;
+  }
+
+  /* ---------- reading ---------- */
+  function isDateFmt(code) {
+    if (!code) return false;
+    var c = String(code).replace(/"[^"]*"/g, '').replace(/\[[^\]]*\]/g, '');
+    return /(y{2,}|d{1,4}|mmm)/i.test(c);
+  }
+
+  async function read(buf) {
+    var z = await unzip(buf);
+    var workbook = await z.text('xl/workbook.xml') || '';
+    var relsXml = await z.text('xl/_rels/workbook.xml.rels') || '';
+    var relMap = {};
+    (relsXml.match(/<Relationship\b[^>]*>/g) || []).forEach(function (tag) {
+      var id = /Id="([^"]+)"/.exec(tag), tg = /Target="([^"]+)"/.exec(tag);
+      if (id && tg) relMap[id[1]] = tg[1].replace(/^\/?xl\//, '').replace(/^\//, '');
+    });
+    var sheets = [];
+    (workbook.match(/<sheet\b[^>]*>/g) || []).forEach(function (tag) {
+      var nm = /name="([^"]*)"/.exec(tag), rid = /r:id="([^"]+)"/.exec(tag);
+      if (!nm) return;
+      sheets.push({ name: xun(nm[1]), path: rid && relMap[rid[1]] ? 'xl/' + relMap[rid[1]] : null });
+    });
+    /* shared strings */
+    var shared = [];
+    var ss = await z.text('xl/sharedStrings.xml');
+    if (ss) {
+      (ss.match(/<si>[\s\S]*?<\/si>/g) || []).forEach(function (si) {
+        var parts = (si.match(/<t[^>]*>([\s\S]*?)<\/t>/g) || []).map(function (t) {
+          return xun(t.replace(/^<t[^>]*>/, '').replace(/<\/t>$/, ''));
+        });
+        shared.push(parts.join(''));
+      });
+    }
+    /* styles -> date detection */
+    var dateStyles = {};
+    var stx = await z.text('xl/styles.xml');
+    if (stx) {
+      var customDate = {};
+      (stx.match(/<numFmt\b[^>]*>/g) || []).forEach(function (tag) {
+        var id = /numFmtId="(\d+)"/.exec(tag), code = /formatCode="([^"]*)"/.exec(tag);
+        if (id && code && isDateFmt(xun(code[1]))) customDate[id[1]] = true;
+      });
+      var xfs = /<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/.exec(stx);
+      if (xfs) {
+        (xfs[1].match(/<xf\b[^>]*>/g) || []).forEach(function (tag, i) {
+          var idm = /numFmtId="(\d+)"/.exec(tag);
+          var id = idm ? Number(idm[1]) : 0;
+          if ((id >= 14 && id <= 22) || (id >= 45 && id <= 47) || customDate[id]) dateStyles[i] = true;
+        });
+      }
+    }
+    function serialToISO(n) {
+      var ms = Date.UTC(1899, 11, 30) + Math.round(n * 86400000);
+      var d = new Date(ms);
+      return d.toISOString().slice(0, 10);
+    }
+    var out = [];
+    for (var i = 0; i < sheets.length; i++) {
+      var path = sheets[i].path;
+      var xml = path ? await z.text(path) : null;
+      if (!xml) { out.push({ name: sheets[i].name, rows: [] }); continue; }
+      var rows = [];
+      (xml.match(/<row\b[^>]*(?:\/>|>[\s\S]*?<\/row>)/g) || []).forEach(function (rowXml) {
+        var cells = [];
+        (rowXml.match(/<c\b[^>]*(?:\/>|>[\s\S]*?<\/c>)/g) || []).forEach(function (cXml) {
+          var refM = /r="([A-Z]+)\d+"/.exec(cXml);
+          if (!refM) return;
+          var letters = refM[1], idx = 0;
+          for (var k = 0; k < letters.length; k++) idx = idx * 26 + (letters.charCodeAt(k) - 64);
+          idx -= 1;
+          var tM = /t="([^"]+)"/.exec(cXml);
+          var sM = /\bs="(\d+)"/.exec(cXml);
+          var type = tM ? tM[1] : 'n';
+          var style = sM ? Number(sM[1]) : 0;
+          var val = null;
+          if (type === 'inlineStr') {
+            var isM = /<is>([\s\S]*?)<\/is>/.exec(cXml);
+            if (isM) {
+              val = (isM[1].match(/<t[^>]*>([\s\S]*?)<\/t>/g) || []).map(function (t) {
+                return xun(t.replace(/^<t[^>]*>/, '').replace(/<\/t>$/, ''));
+              }).join('');
+            }
+          } else {
+            var vM = /<v>([\s\S]*?)<\/v>/.exec(cXml);
+            if (vM) {
+              var raw = xun(vM[1]);
+              if (type === 's') val = shared[Number(raw)] != null ? shared[Number(raw)] : '';
+              else if (type === 'str') val = raw;
+              else if (type === 'b') val = raw === '1';
+              else if (type === 'e') val = '';
+              else {
+                var n = Number(raw);
+                if (isFinite(n)) val = dateStyles[style] && n > 1000 ? serialToISO(n) : n;
+                else val = raw;
+              }
+            }
+          }
+          if (val === null) val = '';
+          cells[idx] = val;
+        });
+        for (var j = 0; j < cells.length; j++) if (cells[j] === undefined) cells[j] = '';
+        rows.push(cells);
+      });
+      out.push({ name: sheets[i].name, rows: rows });
+    }
+    return { sheets: out };
+  }
+
+  root.MASXlsx = { write: write, download: download, read: read, ST: ST, colName: colName, crc32: crc32, zip: zip, unzip: unzip };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* ===== app core: i18n, state, formatting, rendering ===== */
+var I18N = {
+  'app.title':['محلل فواتير السمسرة','Broker Invoice Analyzer'],
+  'app.sub':['أسطول وتايكون — عمولات، متوسطات، صفقات عكسية','Ostoul & Tycoon — fees, averages, reverse trades'],
+  'tab.input':['الإدخال','Input'],
+  'tab.analysis':['التحليل','Analysis'],
+  'tab.fees':['العمولات','Fees'],
+  'tab.rev':['الصفقات العكسية','Reverse trades'],
+  'tab.settings':['الإعدادات','Settings'],
+  'imp.title':['استيراد الفواتير','Import invoices'],
+  'imp.hint':['اختر ملف PDF لفواتير السمسرة (يمكن اختيار أكثر من ملف)، أو الصق نص الفاتورة، أو أدخل السطور يدويًا.','Pick the broker invoice PDF (several files allowed), paste the invoice text, or type the lines in.'],
+  'imp.broker':['الوسيط','Broker'],
+  'imp.file':['ملف PDF','PDF file'],
+  'imp.paste':['أو الصق نص الفاتورة','Or paste the invoice text'],
+  'imp.pastePh':['الصق هنا النص المنسوخ من الفاتورة أو من ملف Excel (أعمدة: الرمز، النوع، الكمية، السعر، العمولة، رسوم، التاريخ)','Paste text copied from the invoice or from Excel (columns: symbol, side, qty, price, commission, fees, date)'],
+  'imp.rawNote':['هذا نص الملف كما استخرجه التطبيق. لو الأرقام ظهرت مقلوبة أو ناقصة، عدّل النص هنا ثم اضغط «تحليل النص».','This is the text the app extracted. If numbers look reversed or missing, fix the text here and press "Analyze text".'],
+  'btn.parse':['تحليل النص','Analyze text'],
+  'btn.raw':['عرض النص المستخرج','Show extracted text'],
+  'man.title':['إدخال سطر يدوي','Manual line entry'],
+  'man.hint':['للأوراق الممسوحة ضوئيًا أو لو تعذّر استخراج النص: أدخل كل صفقة من الفاتورة هنا.','For scanned invoices or when text extraction fails: enter each invoice line here.'],
+  'col.symbol':['الرمز','Symbol'],
+  'col.side':['النوع','Side'],
+  'side.buy':['شراء','Buy'],
+  'side.sell':['بيع','Sell'],
+  'col.qty':['الكمية','Qty'],
+  'col.price':['السعر','Price'],
+  'col.commission':['العمولة','Commission'],
+  'col.other':['رسوم أخرى','Other fees'],
+  'col.date':['التاريخ','Date'],
+  'col.broker':['الوسيط','Broker'],
+  'col.value':['القيمة','Value'],
+  'col.check':['تدقيق','Check'],
+  'btn.add':['إضافة السطر','Add line'],
+  'btn.today':['تاريخ اليوم','Today'],
+  'btn.sample':['بيانات تجريبية','Sample data'],
+  'btn.clear':['مسح كل البيانات','Clear all'],
+  'rows.title':['السطور المحمّلة','Loaded lines'],
+  'rows.hint':['يمكنك تعديل أي خانة مباشرة. المجاميع تتحدث فورًا.','Any cell can be edited. Totals update instantly.'],
+  'rows.empty':['لا توجد سطور بعد. استورد فاتورة أو أدخل سطرًا يدويًا.','No lines yet. Import an invoice or add a line.'],
+  'btn.csv':['تصدير CSV','Export CSV'],
+  'btn.print':['طباعة / PDF','Print / PDF'],
+  'an.title':['الملخص','Summary'],
+  'an.stocks':['تحليل كل سهم','Per-stock analysis'],
+  'an.brokers':['حسب الوسيط','By broker'],
+  'st.buyQty':['كمية الشراء','Buy qty'],
+  'st.avgBuy':['متوسط الشراء','Avg buy price'],
+  'st.avgCost':['متوسط التكلفة بالعمولة','Avg cost incl. fees'],
+  'st.sellQty':['كمية البيع','Sell qty'],
+  'st.avgSell':['متوسط البيع','Avg sell price'],
+  'st.open':['المتبقي','Open qty'],
+  'st.be':['سعر التعادل','Break-even'],
+  'st.fees':['العمولات','Fees'],
+  'st.gross':['ربح السعر','Price P&L'],
+  'st.net':['الصافي بعد العمولة','Net after fees'],
+  'br.count':['عدد الفواتير','Invoices'],
+  'br.turnover':['حجم التداول','Turnover'],
+  'br.comm':['العمولة','Commission'],
+  'br.fees':['إجمالي الرسوم','Total fees'],
+  'br.rate':['نسبة الرسوم','Fee rate'],
+  'fee.title':['تشريح العمولات','Fee anatomy'],
+  'fee.rt':['تكلفة الدورة الكاملة','Round-trip cost'],
+  'fee.rtHint':['ما تدفعه لفتح الصفقة وإغلاقها على نفس القيمة.','What you pay to open and close the same position value.'],
+  'rt.rate':['نسبة العمولة','Commission %'],
+  'rt.side':['تكلفة جهة واحدة','One side'],
+  'rt.round':['الدورة الكاملة %','Round trip %'],
+  'rt.c10':['التكلفة على 10,000','Cost on 10,000'],
+  'rt.c50':['التكلفة على 50,000','Cost on 50,000'],
+  'fee.detail':['تفصيل بنود الرسوم','Fee breakdown'],
+  'fee.perStock':['العمولات لكل سهم','Fees per stock'],
+  'fee.comm':['عمولة','Commission'],
+  'fee.other':['رسوم أخرى','Other fees'],
+  'fee.all':['الإجمالي','Total'],
+  'fee.share':['نسبتها من التداول','% of turnover'],
+  'fee.ofLoss':['من الخسارة','Of the loss'],
+  'rev.title':['الصفقات العكسية','Reverse trades'],
+  'rev.hint':['شراء وبيع لنفس السهم في نفس الجلسة (أو خلال المدة المحددة في الإعدادات) — وماذا كلّفتك من عمولة وفرق سعر.','A buy and a sell of the same stock in the same session (or within the window set in Settings) — what it cost you in fees and price difference.'],
+  'rev.buyDate':['تاريخ الشراء','Buy date'],
+  'rev.sellDate':['تاريخ البيع','Sell date'],
+  'rev.qty':['الكمية المتقابلة','Matched qty'],
+  'rev.buyPrice':['سعر الشراء','Buy price'],
+  'rev.sellPrice':['سعر البيع','Sell price'],
+  'rev.diff':['فرق السعر','Price diff'],
+  'rev.fees':['عمولات الصفقة','Trade fees'],
+  'rev.net':['الصافي','Net'],
+  'rev.empty':['لا توجد صفقات عكسية في البيانات الحالية.','No reverse trades in the current data.'],
+  'set.title':['الإعدادات','Settings'],
+  'set.rateO':['عمولة أسطول %','Ostoul commission %'],
+  'set.rateT':['عمولة تايكون %','Tycoon commission %'],
+  'set.min':['أقل عمولة (جنيه)','Minimum commission (EGP)'],
+  'set.window':['مدة الصفقة العكسية (أيام)','Reverse window (days)'],
+  'set.windowHint':['صفر = نفس الجلسة فقط. 1 أو أكثر = تُحتسب أيضًا الصفقة العكسية خلال هذا العدد من الأيام.','0 = same session only. 1 or more = also count a reverse trade within that many days.'],
+  'set.prices':['أسعار حالية لحساب سعر تصفير الخسارة','Current prices for the zero-loss price'],
+  'set.pricesHint':['سطر لكل سهم بالشكل: COMI=82.5 — يُستخدم في حساب سعر التعادل الذي يجعل خسارتك صفرًا.','One line per stock, e.g. COMI=82.5 — used for the price that brings your loss to zero.'],
+  'btn.save':['حفظ الإعدادات','Save settings'],
+  'btn.lang':['تغيير اللغة','Switch language'],
+  'set.privacy':['كل البيانات محفوظة داخل متصفح هاتفك فقط. لا شيء يُرسل إلى أي خادم.','All data stays inside your phone browser. Nothing is sent to any server.'],
+  'foot':['محلل فواتير السمسرة — MAS TRADING · CMA','Broker Invoice Analyzer — MAS TRADING · CMA'],
+  'broker.ostoul':['أسطول','Ostoul'],
+  'broker.tycoon':['تايكون','Tycoon'],
+  'broker.other':['أخرى','Other'],
+  'k.trades':['عدد الفواتير','Invoices'],
+  'k.buy':['إجمالي المشتريات','Total buys'],
+  'k.sell':['إجمالي المبيعات','Total sells'],
+  'k.fees':['إجمالي الرسوم','Total fees'],
+  'k.comm':['العمولة وحدها','Commission only'],
+  'k.net':['صافي الربح/الخسارة','Net P&L'],
+  'k.gross':['ربح السعر قبل العمولة','Price P&L before fees'],
+  'k.drag':['أثر العمولات','Fee drag'],
+  'k.open':['قيمة المراكز المفتوحة','Open positions cost'],
+  'k.feeShare':['العمولات من الخسارة','Fees as share of loss'],
+  'k.turnover':['حجم التداول','Turnover'],
+  'k.rt':['تكلفة الدورة الكاملة','Round-trip cost'],
+  'k.revCount':['عدد الصفقات العكسية','Reverse trades'],
+  'k.revFees':['عمولات الصفقات العكسية','Reverse-trade fees'],
+  'k.revNet':['صافي الصفقات العكسية','Reverse-trade net'],
+  'k.revQty':['الكميات المتقابلة','Matched quantity'],
+  'th.stock':['السهم','Stock'],
+  'th.amount':['المبلغ','Amount'],
+  'msg.parsed':['تمت قراءة {n} فاتورة من {p} صفحة.','Read {n} invoice(s) from {p} page(s).'],
+  'msg.added':['تمت إضافة السطر.','Line added.'],
+  'msg.badrow':['أكمل الرمز والكمية والسعر.','Fill in symbol, quantity and price.'],
+  'msg.cleared':['تم مسح البيانات.','All data cleared.'],
+  'msg.saved':['تم حفظ الإعدادات.','Settings saved.'],
+  'msg.noparse':['لم أستخرج أي سطر. الملف قد يكون صورة ممسوحة — استخدم الإدخال اليدوي أو الصق النص.','No lines extracted. The file may be a scan — use manual entry or paste the text.'],
+  'msg.recon':['كل الفواتير مطابقة: القيمة + الرسوم = إجمالي الفاتورة.','Every invoice reconciles: value + fees = invoice total.'],
+  'msg.reconBad':['{n} فاتورة لا تطابق مجموعها — راجعها.','{n} invoice(s) do not reconcile — please review.'],
+  'msg.reading':['جاري قراءة الملف…','Reading the file…'],
+  'msg.pdfOffline':['محرّك قراءة PDF مش محمّل (النسخة الموقعية بتحتاج إنترنت لقراءة PDF). استخدم كشف CSV/Excel أو الإدخال اليدوي.','The PDF engine is not loaded (the hosted version needs internet for PDF). Use a CSV/Excel statement or manual entry.'],
+  'msg.pdfFail':['تعذّرت قراءة ملف PDF داخل التطبيق. الصق نص الفاتورة أو أدخلها يدويًا.','Could not read the PDF inside the app. Paste the invoice text or enter it manually.'],
+  'msg.noFile':['اختر ملف PDF أولًا.','Choose a PDF first.'],
+  'msg.unmatched':['{n} سهم بيع فيه أكبر من الشراء داخل هذه البيانات — المتوسط يحتاج فواتير أقدم.','{n} stock(s) sold more than bought in this data set — the average needs older invoices.'],
+  'warn.title':['ملاحظات','Notes'],
+  'note.approx':['الصافي يحسب العمولات والرسوم فعليًا من الفواتير، ويستخدم متوسط التكلفة المرجّح.','Net uses the actual fees from the invoices and the weighted-average cost.'],
+  'note.be':['سعر التعادل = متوسط التكلفة + عمولة البيع، أي السعر الذي تخرج عنده بلا خسارة.','Break-even = average cost plus the sell commission: the price at which you exit flat.'],
+  'note.zero':['سعر تصفير الخسارة = السعر الحالي + (الخسارة المحققة ÷ الكمية المتبقية).','Zero-loss price = current price + (realised loss ÷ open quantity).'],
+  'tab.stmt':['كشف حساب','Statement'],
+  'stmt.title':['كشف حساب وتحميل الملفات','Statement & downloads'],
+  'stmt.hint':['اختار الوسيط والفترة، ثم نزّل Excel (ورقة لكل وسيط + ملخص + صفقات عكسية) أو CSV، أو اطبع/احفظ PDF. كله على الجهاز بدون إنترنت.','Pick the broker and period, then download Excel (one sheet per broker + summary + reverse trades) or CSV, or print/save a PDF. Everything runs on the device with no internet.'],
+  'stmt.all':['كل الوسطاء','All brokers'],
+  'stmt.from':['من تاريخ','From'],
+  'stmt.to':['إلى تاريخ','To'],
+  'stmt.xlsx':['تنزيل Excel (.xlsx)','Download Excel (.xlsx)'],
+  'stmt.csv':['تنزيل CSV','Download CSV'],
+  'stmt.pdf':['طباعة / حفظ PDF','Print / save PDF'],
+  'stmt.refresh':['تحديث','Refresh'],
+  'stmt.note':['ملف Excel فيه ورقة لكل وسيط بسطور الفواتير زي ما الوسيط بيطبعها، وورقة ملخص بالتحليل والمجاميع، وورقة للصفقات العكسية. الـ PDF بيطلع من نافذة الطباعة («حفظ كـ PDF»). كله على الجهاز بدون إنترنت.','The Excel file has one sheet per broker with the invoice lines as the broker prints them, a summary sheet with the analysis and totals, and a reverse-trades sheet. The PDF comes out of the print dialog (Save as PDF). Everything runs on the device with no internet.'],
+  'sin.title':['استيراد كشف CSV / Excel','Import a CSV / Excel statement'],
+  'sin.hint':['اختار كشف الحساب اللي الوسيط بعته (CSV أو xlsx). التطبيق يقرأ العناوين العربية والإنجليزية والأرقام بالفواصل المصرية، وبيعرض معاينة تربط فيها الأعمدة مرة واحدة ويفتكرها بعد كده.','Pick the statement file the broker sent (CSV or .xlsx). The app reads Arabic and English headers and Egyptian number formats, and shows a preview where you map the columns once; it remembers the mapping.'],
+  'sin.file':['ملف CSV أو Excel','CSV or Excel file'],
+  'del':['حذف','Delete'],
+  'yes':['مطابق','OK'],
+  'no':['مراجعة','Check']
+};
+
+var state = { rows: [], settings: { rateO: 0.025, rateT: 0.025, min: 5, window: 0, prices: {} }, lang: 'ar' };
+var STORE = 'mas_invoice_analyzer_v1';
+
+function t(k) { var v = I18N[k]; return v ? (state.lang === 'ar' ? v[0] : v[1]) : k; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function num(v) { var n = Number(v); return isNaN(n) ? 0 : n; }
+function fmt(v, d) {
+  d = d == null ? 2 : d;
+  var s = num(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  return '\u2066' + s + '\u2069';
+}
+function pct(v, d) { return '\u2066' + num(v).toLocaleString('en-US', { minimumFractionDigits: d == null ? 3 : d, maximumFractionDigits: d == null ? 3 : d }) + '%' + '\u2069'; }
+function fmt0(v) { return '\u2066' + num(v).toLocaleString('en-US', { maximumFractionDigits: 0 }) + '\u2069'; }
+function cls(v) { return v > 0.004 ? 'pos' : (v < -0.004 ? 'neg' : ''); }
+function brokerName(b) { return b === 'ostoul' ? t('broker.ostoul') : (b === 'tycoon' ? t('broker.tycoon') : t('broker.other')); }
+function settingsForEngine() {
+  return {
+    rates: { ostoul: state.settings.rateO, tycoon: state.settings.rateT, other: state.settings.rateT },
+    minCommission: state.settings.min,
+    revWindow: state.settings.window,
+    prices: state.settings.prices
+  };
+}
+function saveState() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { } }
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && Array.isArray(o.rows)) state.rows = o.rows;
+    if (o && o.settings) state.settings = Object.assign(state.settings, o.settings);
+    if (o && o.lang) state.lang = o.lang;
+    if (o && o.mapMemory) state.mapMemory = o.mapMemory;
+  } catch (e) { }
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'ar' ? 'en' : 'ar';
+  applyLang(); saveState();
+}
+function applyLang() {
+  var ar = state.lang === 'ar';
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.body.classList.toggle('en', !ar);
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  var lb = document.getElementById('langBtn'); if (lb) lb.textContent = ar ? 'EN' : 'ع';
+  renderAll();
+}
+function showMsg(id, kind, text) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = text ? '<div class="msg ' + kind + '">' + esc(text) + '</div>' : '';
+}
+
+/* ---------- rendering ---------- */
+function renderAll() { renderRows(); renderAnalysis(); renderFees(); renderRev(); renderSettings(); if (typeof renderStatement === 'function') renderStatement(); }
+
+function renderRows() {
+  var box = document.getElementById('rowsList'), empty = document.getElementById('rowsEmpty');
+  if (!box) return;
+  box.innerHTML = state.rows.map(function (r, i) {
+    var v = num(r.value) || num(r.qty) * num(r.price);
+    var chk = r.reconciled === false ? '<span class="pill bad">' + esc(t('no')) + '</span>'
+      : (r.reconciled ? '<span class="pill ok">' + esc(t('yes')) + '</span>' : '');
+    var sideCls = r.side === 'buy' ? 'buy' : 'sell';
+    return '<div class="rowcard">' +
+      '<div class="rc-top">' +
+        '<span class="sym">' + esc(r.symbol || '—') + '</span>' +
+        '<span class="pill ' + sideCls + '">' + esc(t(r.side === 'buy' ? 'side.buy' : 'side.sell')) + '</span>' +
+        '<span style="color:var(--muted);font-size:14px">' + esc(r.date || '') + '</span>' +
+        (chk ? chk : '') +
+        '<button class="btn small danger no-print" style="margin-inline-start:auto" onclick="delRow(' + i + ')">✕</button>' +
+      '</div>' +
+      '<div class="rc-grid">' +
+        '<div><label>' + esc(t('col.symbol')) + '</label><input value="' + esc(r.symbol || '') + '" onchange="editRow(' + i + ',\'symbol\',this.value)"></div>' +
+        '<div><label>' + esc(t('col.side')) + '</label><select onchange="editRow(' + i + ',\'side\',this.value)">' +
+          '<option value="buy"' + (r.side === 'buy' ? ' selected' : '') + '>' + esc(t('side.buy')) + '</option>' +
+          '<option value="sell"' + (r.side === 'sell' ? ' selected' : '') + '>' + esc(t('side.sell')) + '</option></select></div>' +
+        '<div><label>' + esc(t('col.qty')) + '</label><input inputmode="decimal" value="' + esc(r.qty) + '" onchange="editRow(' + i + ',\'qty\',this.value)"></div>' +
+        '<div><label>' + esc(t('col.price')) + '</label><input inputmode="decimal" value="' + esc(r.price) + '" onchange="editRow(' + i + ',\'price\',this.value)"></div>' +
+        '<div><label>' + esc(t('col.commission')) + '</label><input inputmode="decimal" value="' + esc(num(r.commission).toFixed(2)) + '" onchange="editRow(' + i + ',\'commission\',this.value)"></div>' +
+        '<div><label>' + esc(t('col.other')) + '</label><input inputmode="decimal" value="' + esc(num(r.otherFees).toFixed(2)) + '" onchange="editRow(' + i + ',\'otherFees\',this.value)"></div>' +
+        '<div><label>' + esc(t('col.broker')) + '</label><select onchange="editRow(' + i + ',\'broker\',this.value)">' +
+          ['ostoul', 'tycoon', 'other'].map(function (b) { return '<option value="' + b + '"' + (r.broker === b ? ' selected' : '') + '>' + esc(brokerName(b)) + '</option>'; }).join('') + '</select></div>' +
+        '<div><label>' + esc(t('col.date')) + '</label><input value="' + esc(r.date || '') + '" onchange="editRow(' + i + ',\'date\',this.value)"></div>' +
+      '</div>' +
+      '<div class="rc-foot"><span>' + esc(t('col.value')) + '</span><b class="num">' + fmt(v, 2) + '</b></div>' +
+      '</div>';
+  }).join('');
+  empty.classList.toggle('hidden', state.rows.length > 0);
+}
+
+function editRow(i, field, val) {
+  var r = state.rows[i]; if (!r) return;
+  if (['qty', 'price', 'commission', 'otherFees'].indexOf(field) >= 0) {
+    r[field] = num(String(val).replace(/,/g, ''));
+    if (field === 'qty' || field === 'price') r.value = r.qty * r.price;
+  } else if (field === 'symbol') { r.symbol = String(val).toUpperCase().trim(); }
+  else { r[field] = val; }
+  saveState(); renderAll();
+}
+function delRow(i) { state.rows.splice(i, 1); saveState(); renderAll(); }
+
+function kpi(k, v, cls_, u) {
+  return '<div class="kpi"><div class="k">' + esc(t(k)) + '</div><div class="v ' + (cls_ || '') + '">' + v + '</div>' + (u ? '<div class="u">' + esc(u) + '</div>' : '') + '</div>';
+}
+
+function renderAnalysis() {
+  var c = MASEngine.compute(state.rows, settingsForEngine());
+  var T = c.totals;
+  document.getElementById('kpis').innerHTML =
+    kpi('k.trades', fmt0(T.count)) +
+    kpi('k.buy', fmt0(T.buyValue)) +
+    kpi('k.sell', fmt0(T.sellValue)) +
+    kpi('k.fees', fmt(T.fees)) +
+    kpi('k.comm', fmt(T.commission)) +
+    kpi('k.gross', fmt(T.grossPnl), cls(T.grossPnl)) +
+    kpi('k.drag', fmt(-T.feeDrag), cls(-T.feeDrag)) +
+    kpi('k.net', fmt(T.netPnl), cls(T.netPnl));
+
+  var cards = c.stocks.map(function (s) {
+    var cell = function (label, val, klass) {
+      return '<div><span>' + esc(label) + '</span><span class="' + (klass || '') + '">' + val + '</span></div>';
+    };
+    return '<div class="stockcard">' +
+      '<div class="sc-head"><span class="sc-sym">' + esc(s.symbol) + '</span>' +
+      '<span class="sc-net ' + cls(s.netPnl) + '">' + fmt(s.netPnl) + '</span></div>' +
+      '<div class="sc-grid">' +
+      cell(t('st.buyQty'), fmt0(s.buyQty)) +
+      cell(t('st.avgBuy'), fmt(s.avgBuyPrice, 4)) +
+      cell(t('st.avgCost'), fmt(s.avgBuyCost, 4)) +
+      cell(t('st.sellQty'), fmt0(s.sellQty)) +
+      cell(t('st.avgSell'), fmt(s.avgSellPrice, 4)) +
+      cell(t('st.open'), fmt0(s.openQty)) +
+      cell(t('st.be'), s.openQty > 0 ? fmt(s.breakEven, 4) : '—') +
+      cell(t('st.fees'), fmt(s.fees)) +
+      cell(t('st.gross'), fmt(s.grossPnl), cls(s.grossPnl)) +
+      cell(t('st.net'), fmt(s.netPnl), cls(s.netPnl)) +
+      (s.currentPrice ? cell(state.lang === 'ar' ? 'السعر الحالي' : 'Current price', fmt(s.currentPrice, 4)) : '') +
+      (s.zeroLossPrice ? cell(state.lang === 'ar' ? 'سعر تصفير الخسارة' : 'Zero-loss price', fmt(s.zeroLossPrice, 4), 'pos') : '') +
+      '</div></div>';
+  }).join('');
+  var totalsCard = '<div class="stockcard" style="border-color:var(--gold)">' +
+    '<div class="sc-head"><span class="sc-sym">' + esc(state.lang === 'ar' ? 'الإجمالي' : 'Total') + '</span>' +
+    '<span class="sc-net ' + cls(T.netPnl) + '">' + fmt(T.netPnl) + '</span></div>' +
+    '<div class="sc-grid">' +
+    '<div><span>' + esc(t('k.buy')) + '</span><span>' + fmt0(T.buyValue) + '</span></div>' +
+    '<div><span>' + esc(t('k.sell')) + '</span><span>' + fmt0(T.sellValue) + '</span></div>' +
+    '<div><span>' + esc(t('k.fees')) + '</span><span>' + fmt(T.fees) + '</span></div>' +
+    '<div><span>' + esc(t('k.gross')) + '</span><span class="' + cls(T.grossPnl) + '">' + fmt(T.grossPnl) + '</span></div>' +
+    '</div></div>';
+  document.getElementById('stockCards').innerHTML = totalsCard + cards;
+
+  document.getElementById('brokerBody').innerHTML = c.brokers.map(function (b) {
+    return '<tr><td class="sym">' + esc(brokerName(b.broker)) + '</td><td>' + fmt0(b.count) + '</td><td>' + fmt0(b.turnover) + '</td>' +
+      '<td>' + fmt(b.commission) + '</td><td>' + fmt(b.fees) + '</td><td>' + pct(b.feeRate * 100, 3) + '</td></tr>';
+  }).join('') || '<tr><td colspan="6">—</td></tr>';
+
+  var unmatched = c.stocks.filter(function (s) { return s.hasUnmatchedSell; });
+  var warns = [];
+  if (unmatched.length) warns.push('<div class="msg warn">' + esc(t('msg.unmatched').replace('{n}', unmatched.length)) + '</div>');
+  var bad = state.rows.filter(function (r) { return r.reconciled === false; });
+  if (state.rows.length) warns.push('<div class="msg ' + (bad.length ? 'err' : 'ok') + '">' + esc(bad.length ? t('msg.reconBad').replace('{n}', bad.length) : t('msg.recon')) + '</div>');
+  warns.push('<p class="note">' + esc(t('note.approx')) + '<br>' + esc(t('note.be')) + '</p>');
+  document.getElementById('anWarn').innerHTML = warns.join('');
+}
+
+function renderFees() {
+  var c = MASEngine.compute(state.rows, settingsForEngine());
+  var T = c.totals;
+  var loss = T.netPnl < 0 ? -T.netPnl : 0;
+  var feeShare = loss > 0 ? (T.fees / loss * 100) : 0;
+  document.getElementById('feeKpis').innerHTML =
+    kpi('k.fees', fmt(T.fees)) +
+    kpi('k.comm', fmt(T.commission)) +
+    kpi('k.turnover', fmt0(T.buyValue + T.sellValue)) +
+    kpi('k.rt', c.roundTrip.length ? pct(c.roundTrip[0].roundTripPct, 3) : '—') +
+    kpi('k.feeShare', loss > 0 ? pct(feeShare, 0) : '—', loss > 0 ? 'neg' : '');
+
+  document.getElementById('rtBody').innerHTML = c.roundTrip.map(function (r) {
+    return '<tr><td class="sym">' + esc(brokerName(r.broker)) + '</td><td>' + pct(r.ratePct, 3) + '</td>' +
+      '<td>' + pct(r.roundTripPct, 3) + '</td>' +
+      '<td>' + fmt(r.costOn10k) + '</td><td>' + fmt(r.costOn50k) + '</td></tr>';
+  }).join('') || '<tr><td colspan="5">—</td></tr>';
+
+  var det = { custody: 0, exchange: 0, clearing: 0, risk: 0, authority: 0, stamp: 0 };
+  state.rows.forEach(function (r) {
+    if (!r.feeDetail) return;
+    Object.keys(det).forEach(function (k) { if (r.feeDetail[k] != null) det[k] += num(r.feeDetail[k]); });
+  });
+  var detNames = { custody: ['حفظ مركزي', 'Central custody'], exchange: ['رسوم البورصة', 'Exchange'], clearing: ['مقاصة', 'Clearing'], risk: ['تأمين مخاطر', 'Risk insurance'], authority: ['خدمة الهيئة', 'Authority fee'], stamp: ['ضريبة الدمغة', 'Stamp tax'] };
+  var detRows = Object.keys(det).map(function (k) {
+    if (!det[k]) return '';
+    return '<div class="stat-line"><span class="l">' + esc(detNames[k][state.lang === 'ar' ? 0 : 1]) + '</span><span class="r">' + fmt(det[k]) + '</span></div>';
+  }).join('');
+  document.getElementById('feeDetail').innerHTML = '<h3>' + esc(state.lang === 'ar' ? 'بنود الرسوم' : 'Fee lines') + '</h3>' +
+    '<div class="stat-line"><span class="l">' + esc(t('fee.comm')) + '</span><span class="r">' + fmt(T.commission) + '</span></div>' + detRows +
+    '<div class="stat-line"><span class="l"><b>' + esc(t('fee.all')) + '</b></span><span class="r">' + fmt(T.fees) + '</span></div>';
+
+  var audit = c.brokers.map(function (b) {
+    if (b.expectedCommission == null) return '';
+    var ok = Math.abs(b.commissionDiff) <= Math.max(1, b.expectedCommission * 0.02);
+    return '<div class="stat-line"><span class="l">' + esc(brokerName(b.broker)) + ' — ' + esc(t('fee.comm')) + '</span>' +
+      '<span class="r">' + fmt(b.commission) + ' / ' + fmt(b.expectedCommission) + ' ' +
+      '<span class="pill ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : 'Δ ' + fmt(b.commissionDiff)) + '</span></span></div>';
+  }).join('');
+  document.getElementById('feeAudit').innerHTML = '<h3>' + (state.lang === 'ar' ? 'تدقيق العمولة المتوقعة' : 'Commission audit') + '</h3>' + audit +
+    '<p class="note">' + (state.lang === 'ar' ? 'المتوقع = النسبة المتفق عليها × قيمة كل فاتورة، بحد أدنى للعمولة.' : 'Expected = agreed rate × each invoice value, with the minimum applied.') + '</p>';
+
+  document.getElementById('feeStockBody').innerHTML = c.stocks.map(function (s) {
+    var share = loss > 0 && s.netPnl < 0 ? (s.fees / -s.netPnl * 100) : null;
+    return '<tr><td class="sym">' + esc(s.symbol) + '</td><td>' + fmt(s.commission) + '</td><td>' + fmt(s.otherFees) + '</td>' +
+      '<td>' + fmt(s.fees) + '</td><td>' + pct(s.feeRate * 100, 3) + '</td>' +
+      '<td>' + (share == null ? '—' : pct(share, 0)) + '</td></tr>';
+  }).join('') || '<tr><td colspan="6">—</td></tr>';
+}
+
+function renderRev() {
+  var c = MASEngine.compute(state.rows, settingsForEngine());
+  var S = c.reverses.summary;
+  document.getElementById('revKpis').innerHTML =
+    kpi('k.revCount', fmt0(S.count)) +
+    kpi('k.revQty', fmt0(S.qty)) +
+    kpi('k.revFees', fmt(S.fees)) +
+    kpi('k.revNet', fmt(S.netPnl), cls(S.netPnl));
+  document.getElementById('revList').innerHTML = c.reverses.pairs.map(function (p) {
+    var dir = p.direction === 'same_session'
+      ? (state.lang === 'ar' ? 'نفس الجلسة' : 'Same session')
+      : (p.direction === 'buy_then_sell' ? (state.lang === 'ar' ? 'شراء ثم بيع' : 'Buy then sell') : (state.lang === 'ar' ? 'بيع ثم شراء' : 'Sell then buy'));
+    return '<div class="stockcard">' +
+      '<div class="sc-head"><span class="sc-sym">' + esc(p.symbol) + '</span>' +
+      '<span class="sc-net ' + cls(p.netPnl) + '">' + fmt(p.netPnl) + '</span></div>' +
+      '<div class="sc-grid">' +
+      '<div><span>' + esc(t('rev.qty')) + '</span><span>' + fmt0(p.qty) + '</span></div>' +
+      '<div><span>' + esc(t('rev.buyPrice')) + '</span><span>' + fmt(p.buyPrice, 4) + '</span></div>' +
+      '<div><span>' + esc(t('rev.sellPrice')) + '</span><span>' + fmt(p.sellPrice, 4) + '</span></div>' +
+      '<div><span>' + esc(t('rev.diff')) + '</span><span class="' + cls(p.priceDiff) + '">' + fmt(p.priceDiff, 4) + '</span></div>' +
+      '<div><span>' + esc(t('rev.fees')) + '</span><span>' + fmt(p.fees) + '</span></div>' +
+      '<div><span>' + esc(state.lang === 'ar' ? 'النوع' : 'Type') + '</span><span>' + esc(dir) + '</span></div>' +
+      '<div><span>' + esc(t('rev.buyDate')) + '</span><span>' + esc(p.buyDate || '—') + '</span></div>' +
+      '<div><span>' + esc(t('rev.sellDate')) + '</span><span>' + esc(p.sellDate || '—') + '</span></div>' +
+      '</div></div>';
+  }).join('');
+  document.getElementById('revEmpty').classList.toggle('hidden', c.reverses.pairs.length > 0);
+}
+
+function renderSettings() {
+  var s = state.settings;
+  var el = function (id) { return document.getElementById(id); };
+  if (!el('setRateO')) return;
+  if (document.activeElement !== el('setRateO')) el('setRateO').value = s.rateO;
+  if (document.activeElement !== el('setRateT')) el('setRateT').value = s.rateT;
+  if (document.activeElement !== el('setMin')) el('setMin').value = s.min;
+  if (document.activeElement !== el('setWindow')) el('setWindow').value = s.window;
+  if (document.activeElement !== el('setPrices')) {
+    el('setPrices').value = Object.keys(s.prices || {}).map(function (k) { return k + '=' + s.prices[k]; }).join('\n');
+  }
+}
+</script>
+<script>/* ===== MAS statement: كشف حساب — on-device PDF (print), Excel (.xlsx) and CSV ===== */
+var APP_TITLE = (typeof document !== 'undefined' && document.title) || 'MAS';
+
+function L(ar, en) { return state.lang === 'ar' ? ar : en; }
+
+function stmtInputs() {
+  var b = document.getElementById('stmtBroker');
+  var f = document.getElementById('stmtFrom');
+  var t2 = document.getElementById('stmtTo');
+  return {
+    broker: b ? b.value : 'all',
+    from: f ? f.value : '',
+    to: t2 ? t2.value : ''
+  };
+}
+
+function stmtRangeDefaults() {
+  var f = document.getElementById('stmtFrom'), t2 = document.getElementById('stmtTo');
+  if (!f || !t2) return;
+  var dates = state.rows.map(function (r) { return r.date; }).filter(function (d) { return d && /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  if (!dates.length) return;
+  if (!f.value) f.value = dates[0];
+  if (!t2.value) t2.value = dates[dates.length - 1];
+}
+
+function stmtFilterRows(inp) {
+  return state.rows.filter(function (r) {
+    if (inp.broker !== 'all' && (r.broker || 'ostoul') !== inp.broker) return false;
+    if (inp.from && r.date && r.date < inp.from) return false;
+    if (inp.to && r.date && r.date > inp.to) return false;
+    return true;
+  });
+}
+
+function stmtData() {
+  var inp = stmtInputs();
+  var rows = stmtFilterRows(inp);
+  var c = MASEngine.compute(rows, settingsForEngine());
+  var fees = { commission: 0, custody: 0, exchange: 0, clearing: 0, risk: 0, authority: 0, stamp: 0, other: 0 };
+  rows.forEach(function (r) {
+    fees.commission += r.commission || 0;
+    var d = r.feeDetail || {};
+    ['custody', 'exchange', 'clearing', 'risk', 'authority', 'stamp'].forEach(function (k) { fees[k] += d[k] || 0; });
+    var known = (r.commission || 0) + ['custody', 'exchange', 'clearing', 'risk', 'authority', 'stamp'].reduce(function (a, k) { return a + (d[k] || 0); }, 0);
+    var extra = (r.commission || 0) + (r.otherFees || 0) - known;
+    if (extra > 0.004) fees.other += extra;
+  });
+  return { inp: inp, rows: rows, c: c, fees: fees };
+}
+
+function stmtTitle(d) {
+  var b = d.inp.broker === 'all' ? L('كل الوسطاء', 'All brokers') : brokerName(d.inp.broker);
+  var f = d.inp.from || L('البداية', 'start'), t2 = d.inp.to || L('النهاية', 'end');
+  return L('كشف حساب', 'Statement') + ' - ' + b + ' - ' + f + ' - ' + t2;
+}
+
+function stmtFileName(d, ext) {
+  var b = d.inp.broker === 'all' ? L('كل-الوسطاء', 'all-brokers') : (d.inp.broker === 'ostoul' ? L('أسطول', 'ostoul') : d.inp.broker === 'tycoon' ? L('تايكون', 'tycoon') : L('أخرى', 'other'));
+  var f = (d.inp.from || 'start').replace(/[^\d]/g, '');
+  var t2 = (d.inp.to || 'end').replace(/[^\d]/g, '');
+  return L('كشف-حساب', 'statement') + '-' + b + '-' + f + '-' + t2 + '.' + ext;
+}
+
+/* ---------- statement HTML (paper look: white sheet, gold accents) ---------- */
+function stmtHtml(d) {
+  var c = d.c, tot = c.totals, f = d.fees;
+  var ar = state.lang === 'ar';
+  var dir = ar ? 'rtl' : 'ltr';
+  var money = function (v) { return num(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var qtyf = function (v) { return num(v).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+  var px = function (v) { return num(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }); };
+  var pc = function (v) { return (num(v) * 100).toFixed(3) + '%'; };
+  var clsP = function (v) { return v > 0.004 ? '#0a7a3d' : (v < -0.004 ? '#b3261e' : '#222'); };
+  var feeRows = [
+    [L('العمولة', 'Commission'), f.commission],
+    [L('حفظ مركزي', 'Central custody'), f.custody],
+    [L('البورصة', 'Exchange'), f.exchange],
+    [L('المقاصة', 'Clearing'), f.clearing],
+    [L('تأمين مخاطر', 'Risk insurance'), f.risk],
+    [L('خدمة الهيئة', 'Authority fee'), f.authority],
+    [L('ضريبة الدمغة', 'Stamp tax'), f.stamp]
+  ];
+  if (f.other > 0.004) feeRows.push([L('رسوم أخرى', 'Other fees'), f.other]);
+
+  var css = ''
+    + '.stmt{background:#fff;color:#151515;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:20px 18px 26px;border-radius:10px;direction:' + dir + ';max-width:900px;margin:0 auto}'
+    + '.stmt .band{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #c9a227;padding-bottom:10px;margin-bottom:14px;gap:12px;flex-wrap:wrap}'
+    + '.stmt .brand{font-size:22px;font-weight:800;letter-spacing:2px;color:#111}'
+    + '.stmt .brand small{display:block;font-size:11px;font-weight:600;letter-spacing:1px;color:#8a6d00;margin-top:2px}'
+    + '.stmt .ttl{font-size:26px;font-weight:800;color:#111}'
+    + '.stmt .sub{font-size:13px;color:#555;margin-top:2px}'
+    + '.stmt h3{font-size:15px;margin:18px 0 8px;color:#7a5f00;border-' + (ar ? 'right' : 'left') + ':4px solid #c9a227;padding-' + (ar ? 'right' : 'left') + ':8px}'
+    + '.stmt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}'
+    + '.stmt .kpi{border:1px solid #e6e1d0;background:#fdfbf3;border-radius:8px;padding:8px 10px}'
+    + '.stmt .kpi b{display:block;font-size:19px;font-weight:800;color:#111;margin-top:2px}'
+    + '.stmt .kpi span{font-size:11px;color:#666}'
+    + '.stmt table{width:100%;min-width:0;border-collapse:collapse;font-size:12.5px;table-layout:auto}'
+    + '.stmt th{background:#f2d98b!important;color:#241c00!important;font-weight:700;padding:6px 6px;border:1px solid #d9c377;text-align:center;font-size:12px;position:static!important}'
+    + '.stmt td{padding:5px 6px;border:1px solid #e6e1d0;text-align:center;color:#151515;background:#fff!important;font-size:12.5px;position:static!important;right:auto!important}'
+    + '.stmt td.n{font-variant-numeric:tabular-nums;font-weight:600}'
+    + '.stmt td.s{text-align:center}'
+    + '.stmt tr.tot td{background:#fbf3d6!important;font-weight:800}'
+    + '.stmt .foot{margin-top:16px;border-top:1px solid #e6e1d0;padding-top:8px;font-size:11px;color:#666;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}'
+    + '.stmt .empty{padding:16px;border:1px dashed #c9a227;border-radius:8px;color:#7a5f00;text-align:center}';
+
+  var h = '<div class="stmt" dir="' + dir + '"><style>' + css + '</style>';
+  h += '<div class="band"><div><div class="brand">MAS TRADING<small>' + L('تحليل فواتير السمسرة', 'Brokerage invoice analysis') + '</small></div></div>'
+    + '<div style="text-align:center"><div class="ttl">' + L('كشف حساب', 'Account statement') + '</div>'
+    + '<div class="sub">' + esc(d.inp.broker === 'all' ? L('كل الوسطاء', 'All brokers') : brokerName(d.inp.broker))
+    + ' · ' + esc((d.inp.from || L('البداية', 'start')) + ' → ' + (d.inp.to || L('النهاية', 'end'))) + '</div></div>'
+    + '<div style="text-align:center;font-size:11px;color:#666">' + L('تاريخ الإصدار', 'Generated') + '<br>' + esc(new Date().toLocaleString(ar ? 'ar-EG' : 'en-GB')) + '</div></div>';
+
+  if (!d.rows.length) {
+    h += '<div class="empty">' + L('لا توجد فواتير في هذه الفترة. غيّر الفترة أو الوسيط.', 'No invoices in this period. Change the period or the broker.') + '</div></div>';
+    return h;
+  }
+
+  h += '<h3>' + L('الملخص', 'Summary') + '</h3><div class="kpis">';
+  var kpis = [
+    [L('عدد الفواتير', 'Invoices'), qtyf(tot.count), ''],
+    [L('إجمالي المشتريات', 'Total buys'), money(tot.buyValue), ''],
+    [L('إجمالي المبيعات', 'Total sells'), money(tot.sellValue), ''],
+    [L('حجم التداول', 'Turnover'), money(tot.buyValue + tot.sellValue), ''],
+    [L('إجمالي الرسوم', 'Total fees'), money(tot.fees), ''],
+    [L('العمولة وحدها', 'Commission only'), money(tot.commission), ''],
+    [L('ربح السعر قبل الرسوم', 'Price P&L before fees'), money(tot.grossPnl), clsP(tot.grossPnl)],
+    [L('الصافي بعد الرسوم', 'Net after fees'), money(tot.netPnl), clsP(tot.netPnl)],
+    [L('نسبة الرسوم', 'Fees as % of turnover'), pc(tot.buyValue + tot.sellValue ? tot.fees / (tot.buyValue + tot.sellValue) : 0), '']
+  ];
+  kpis.forEach(function (k) {
+    h += '<div class="kpi"><span>' + esc(k[0]) + '</span><b style="color:' + (k[2] || '#111') + '">' + k[1] + '</b></div>';
+  });
+  h += '</div>';
+
+  /* per stock */
+  h += '<h3>' + L('تحليل الأسهم', 'Per-stock analysis') + '</h3><table><thead><tr>'
+    + ['', L('السهم', 'Stock'), L('شراء كمية', 'Buy qty'), L('متوسط الشراء', 'Avg buy'), L('بيع كمية', 'Sell qty'), L('متوسط البيع', 'Avg sell'), L('المتبقي', 'Open qty'), L('الرسوم', 'Fees'), L('ربح السعر', 'Price P&L'), L('الصافي', 'Net')].slice(1).map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('')
+    + '</tr></thead><tbody>';
+  c.stocks.forEach(function (s) {
+    h += '<tr><td class="s">' + esc(s.symbol) + '</td>'
+      + '<td class="n">' + qtyf(s.buyQty) + '</td><td class="n">' + px(s.avgBuyPrice) + '</td>'
+      + '<td class="n">' + qtyf(s.sellQty) + '</td><td class="n">' + px(s.avgSellPrice) + '</td>'
+      + '<td class="n">' + qtyf(s.openQty) + '</td><td class="n">' + money(s.fees) + '</td>'
+      + '<td class="n" style="color:' + clsP(s.grossPnl) + '">' + money(s.grossPnl) + '</td>'
+      + '<td class="n" style="color:' + clsP(s.netPnl) + '">' + money(s.netPnl) + '</td></tr>';
+  });
+  h += '<tr class="tot"><td>' + L('الإجمالي', 'Total') + '</td><td class="n">' + qtyf(tot.buyQty) + '</td><td></td><td class="n">' + qtyf(tot.sellQty) + '</td><td></td><td></td><td class="n">' + money(tot.fees) + '</td><td class="n">' + money(tot.grossPnl) + '</td><td class="n">' + money(tot.netPnl) + '</td></tr>';
+  h += '</tbody></table>';
+
+  /* fees */
+  h += '<h3>' + L('تفصيل الرسوم', 'Fee breakdown') + '</h3><table><thead><tr><th>' + L('البند', 'Item') + '</th><th>' + L('المبلغ', 'Amount') + '</th><th>' + L('النسبة من حجم التداول', '% of turnover') + '</th></tr></thead><tbody>';
+  var turn = tot.buyValue + tot.sellValue;
+  feeRows.forEach(function (r) {
+    h += '<tr><td class="s">' + esc(r[0]) + '</td><td class="n">' + money(r[1]) + '</td><td class="n">' + pc(turn ? r[1] / turn : 0) + '</td></tr>';
+  });
+  h += '<tr class="tot"><td>' + L('إجمالي الرسوم', 'Total fees') + '</td><td class="n">' + money(tot.fees) + '</td><td class="n">' + pc(turn ? tot.fees / turn : 0) + '</td></tr></tbody></table>';
+
+  /* reverses */
+  var rev = c.reverses;
+  h += '<h3>' + L('الصفقات العكسية', 'Reverse trades') + '</h3>';
+  if (!rev.pairs.length) {
+    h += '<div class="sub">' + L('لا توجد صفقات عكسية في هذه الفترة.', 'No reverse trades in this period.') + '</div>';
+  } else {
+    h += '<table><thead><tr>' + [L('السهم', 'Stock'), L('تاريخ الشراء', 'Buy date'), L('تاريخ البيع', 'Sell date'), L('الكمية', 'Qty'), L('سعر الشراء', 'Buy px'), L('سعر البيع', 'Sell px'), L('فرق السعر', 'Price diff'), L('ربح السعر', 'Gross'), L('الرسوم', 'Fees'), L('الصافي', 'Net')].map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rev.pairs.forEach(function (p) {
+      h += '<tr><td class="s">' + esc(p.symbol) + '</td><td class="s">' + esc(p.buyDate) + '</td><td class="s">' + esc(p.sellDate) + '</td>'
+        + '<td class="n">' + qtyf(p.qty) + '</td><td class="n">' + px(p.buyPrice) + '</td><td class="n">' + px(p.sellPrice) + '</td>'
+        + '<td class="n" style="color:' + clsP(p.priceDiff) + '">' + px(p.priceDiff) + '</td>'
+        + '<td class="n" style="color:' + clsP(p.grossPnl) + '">' + money(p.grossPnl) + '</td>'
+        + '<td class="n">' + money(p.fees) + '</td><td class="n" style="color:' + clsP(p.netPnl) + '">' + money(p.netPnl) + '</td></tr>';
+    });
+    h += '<tr class="tot"><td>' + L('الإجمالي', 'Total') + '</td><td></td><td></td><td class="n">' + qtyf(rev.summary.qty) + '</td><td></td><td></td><td></td><td class="n">' + money(rev.summary.grossPnl) + '</td><td class="n">' + money(rev.summary.fees) + '</td><td class="n">' + money(rev.summary.netPnl) + '</td></tr></tbody></table>';
+  }
+
+  h += '<div class="foot"><span>' + L('تم إنشاء الكشف على الجهاز داخل التطبيق — بدون إنترنت.', 'Generated on this device inside the app — no internet.') + '</span><span>' + L('المبالغ بالجنيه المصري', 'Amounts in EGP') + '</span></div>';
+  h += '</div>';
+  return h;
+}
+
+function renderStatement() {
+  var box = document.getElementById('stmtView');
+  if (!box) return;
+  stmtRangeDefaults();
+  var d = stmtData();
+  box.innerHTML = stmtHtml(d);
+  var msg = document.getElementById('stmtMsg');
+  if (msg) {
+    if (!state.rows.length) showMsg('stmtMsg', 'info', L('لا توجد بيانات بعد. استورد فواتير من تبويب «الفواتير» أولًا.', 'No data yet. Import invoices in the Invoices tab first.'));
+    else if (!d.rows.length) showMsg('stmtMsg', 'warn', L('مفيش فواتير في الفترة دي.', 'No invoices in this period.'));
+    else showMsg('stmtMsg', 'ok', L(d.rows.length + ' فاتورة في الكشف.', d.rows.length + ' invoice(s) in the statement.'));
+  }
+  return d;
+}
+
+/* ---------- print / PDF ---------- */
+function printStatement() {
+  var d = renderStatement();
+  if (!d || !d.rows.length) return;
+  var name = stmtTitle(d);
+  document.title = name;
+  document.body.classList.add('stmt-print');
+  var restored = false;
+  function restore() {
+    if (restored) return;
+    restored = true;
+    document.body.classList.remove('stmt-print');
+    document.title = APP_TITLE;
+    document.documentElement.style.background = prevHtmlBg;
+    document.body.style.background = prevBodyBg;
+  }
+  var prevHtmlBg = document.documentElement.style.background;
+  var prevBodyBg = document.body.style.background;
+  document.documentElement.style.background = '#fff';
+  document.body.style.background = '#fff';
+  window.onafterprint = restore;
+  setTimeout(function () {
+    try { window.print(); } catch (e) { }
+    setTimeout(restore, 10000);
+  }, 150);
+}
+
+/* ---------- CSV ---------- */
+function csvCell(v) {
+  var s = String(v == null ? '' : v);
+  if (/[",\n;]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvLine(arr) { return arr.map(csvCell).join(','); }
+
+function stmtCsv(d) {
+  var tot = d.c.totals, f = d.fees;
+  var lines = [];
+  lines.push(csvLine([L('كشف حساب', 'Statement'), stmtTitle(d)]));
+  lines.push(csvLine([L('تاريخ الإصدار', 'Generated'), new Date().toISOString().slice(0, 19).replace('T', ' ')]));
+  lines.push('');
+  lines.push(csvLine([L('المؤشر', 'Metric'), L('القيمة', 'Value')]));
+  [['count', L('عدد الفواتير', 'Invoices'), tot.count],
+  ['buy', L('إجمالي المشتريات', 'Total buys'), tot.buyValue],
+  ['sell', L('إجمالي المبيعات', 'Total sells'), tot.sellValue],
+  ['turn', L('حجم التداول', 'Turnover'), tot.buyValue + tot.sellValue],
+  ['comm', L('العمولة', 'Commission'), tot.commission],
+  ['fees', L('إجمالي الرسوم', 'Total fees'), tot.fees],
+  ['gross', L('ربح السعر قبل الرسوم', 'Price P&L before fees'), tot.grossPnl],
+  ['net', L('الصافي بعد الرسوم', 'Net after fees'), tot.netPnl]].forEach(function (r) {
+    lines.push(csvLine([r[1], r[2]]));
+  });
+  lines.push('');
+  lines.push(csvLine([L('الرسوم بالتفصيل', 'Fee detail'), L('المبلغ', 'Amount')]));
+  [['comm', L('العمولة', 'Commission'), f.commission], ['custody', L('حفظ مركزي', 'Custody'), f.custody], ['exchange', L('البورصة', 'Exchange'), f.exchange], ['clearing', L('المقاصة', 'Clearing'), f.clearing], ['risk', L('تأمين مخاطر', 'Risk'), f.risk], ['authority', L('خدمة الهيئة', 'Authority'), f.authority], ['stamp', L('ضريبة الدمغة', 'Stamp'), f.stamp]].forEach(function (r) {
+    lines.push(csvLine([r[1], r[2]]));
+  });
+  lines.push('');
+  lines.push(csvLine([L('التاريخ', 'Date'), L('الوسيط', 'Broker'), L('الرمز', 'Symbol'), L('النوع', 'Side'), L('الكمية', 'Qty'), L('السعر', 'Price'), L('القيمة', 'Value'), L('العمولة', 'Commission'), L('حفظ مركزي', 'Custody'), L('البورصة', 'Exchange'), L('المقاصة', 'Clearing'), L('تأمين مخاطر', 'Risk'), L('خدمة الهيئة', 'Authority'), L('ضريبة الدمغة', 'Stamp'), L('إجمالي الرسوم', 'Total fees'), L('الإجمالي', 'Grand total'), L('رقم الفاتورة', 'Invoice no')]));
+  d.rows.forEach(function (r) {
+    var dd = r.feeDetail || {};
+    lines.push(csvLine([
+      r.date || '', brokerName(r.broker || 'ostoul'), r.symbol, r.side === 'buy' ? L('شراء', 'Buy') : L('بيع', 'Sell'),
+      r.qty, r.price, num(r.value || r.qty * r.price), num(r.commission), num(dd.custody), num(dd.exchange), num(dd.clearing), num(dd.risk), num(dd.authority), num(dd.stamp),
+      num(r.commission) + num(r.otherFees), num(r.invoiceTotal || (num(r.value || r.qty * r.price) + num(r.commission) + num(r.otherFees))), r.invoiceNo || ''
+    ]));
+  });
+  return '\ufeff' + lines.join('\r\n');
+}
+
+function saveBlob(filename, text, mime) {
+  var blob = new Blob([text], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+}
+
+function downloadStatementCsv() {
+  var d = renderStatement();
+  if (!d || !d.rows.length) return;
+  saveBlob(stmtFileName(d, 'csv'), stmtCsv(d), 'text/csv;charset=utf-8');
+  showMsg('stmtMsg', 'ok', L('تم تنزيل ملف CSV: ' + stmtFileName(d, 'csv'), 'CSV downloaded: ' + stmtFileName(d, 'csv')));
+}
+
+/* ---------- Excel workbook ---------- */
+function stmtSheets(d) {
+  var ST = MASXlsx.ST, tot = d.c.totals, f = d.fees;
+  var ar = state.lang === 'ar';
+  var sheets = [];
+  var sideLbl = function (s) { return s === 'buy' ? L('شراء', 'Buy') : L('بيع', 'Sell'); };
+
+  /* one sheet per broker: lines exactly as printed */
+  var brokers = [];
+  d.rows.forEach(function (r) { var b = r.broker || 'ostoul'; if (brokers.indexOf(b) < 0) brokers.push(b); });
+  brokers.forEach(function (b) {
+    var rows = d.rows.filter(function (r) { return (r.broker || 'ostoul') === b; });
+    rows.sort(function (x, y) { return String(x.date).localeCompare(String(y.date)) || String(x.invoiceNo).localeCompare(String(y.invoiceNo)); });
+    var head = [
+      L('التاريخ', 'Date'), L('الرمز', 'Symbol'), L('نوع العملية', 'Side'), L('الكمية', 'Qty'), L('السعر', 'Price'), L('القيمة', 'Value'),
+      L('العمولة', 'Commission'), L('حفظ مركزي', 'Custody'), L('البورصة', 'Exchange'), L('المقاصة', 'Clearing'),
+      L('تأمين مخاطر', 'Risk'), L('خدمة الهيئة', 'Authority'), L('ضريبة الدمغة', 'Stamp'),
+      L('إجمالي الرسوم', 'Total fees'), L('الإجمالي', 'Grand total'), L('رقم الفاتورة', 'Invoice no'), L('مطابق', 'Reconciled')
+    ];
+    var body = [head.map(function (h) { return { v: h, s: ST.head }; })];
+    var sums = { qty: 0, value: 0, commission: 0, custody: 0, exchange: 0, clearing: 0, risk: 0, authority: 0, stamp: 0, fees: 0, grand: 0 };
+    rows.forEach(function (r) {
+      var dd = r.feeDetail || {};
+      var val = num(r.value || r.qty * r.price);
+      var fees = num(r.commission) + num(r.otherFees);
+      var grand = num(r.invoiceTotal || val + fees);
+      body.push([
+        { v: r.date || '', s: ST.date },
+        { v: r.symbol, s: ST.text },
+        { v: sideLbl(r.side), s: ST.text },
+        { v: num(r.qty), s: ST.qty },
+        { v: num(r.price), s: ST.price },
+        { v: val, s: ST.money },
+        { v: num(r.commission), s: ST.money },
+        { v: num(dd.custody), s: ST.money },
+        { v: num(dd.exchange), s: ST.money },
+        { v: num(dd.clearing), s: ST.money },
+        { v: num(dd.risk), s: ST.money },
+        { v: num(dd.authority), s: ST.money },
+        { v: num(dd.stamp), s: ST.money },
+        { v: fees, s: ST.money },
+        { v: grand, s: ST.money },
+        { v: r.invoiceNo || '', s: ST.text },
+        { v: r.reconciled ? L('نعم', 'Yes') : L('مراجعة', 'Check'), s: ST.text }
+      ]);
+      sums.qty += num(r.qty); sums.value += val; sums.commission += num(r.commission);
+      sums.custody += num(dd.custody); sums.exchange += num(dd.exchange); sums.clearing += num(dd.clearing);
+      sums.risk += num(dd.risk); sums.authority += num(dd.authority); sums.stamp += num(dd.stamp);
+      sums.fees += fees; sums.grand += grand;
+    });
+    body.push([
+      { v: L('الإجمالي', 'Total'), s: ST.boldText }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText },
+      { v: sums.qty, s: ST.totalMoney }, { v: '', s: ST.boldText }, { v: sums.value, s: ST.totalMoney },
+      { v: sums.commission, s: ST.totalMoney }, { v: sums.custody, s: ST.totalMoney }, { v: sums.exchange, s: ST.totalMoney },
+      { v: sums.clearing, s: ST.totalMoney }, { v: sums.risk, s: ST.totalMoney }, { v: sums.authority, s: ST.totalMoney },
+      { v: sums.stamp, s: ST.totalMoney }, { v: sums.fees, s: ST.totalMoney }, { v: sums.grand, s: ST.totalMoney },
+      { v: '', s: ST.boldText }, { v: '', s: ST.boldText }
+    ]);
+    var name = b === 'ostoul' ? L('أسطول', 'Ostoul') : b === 'tycoon' ? L('تايكون', 'Tycoon') : L('أخرى', 'Other');
+    sheets.push({
+      name: name.slice(0, 31), rows: body, freeze: 1, autoFilter: true, rtl: ar,
+      widths: [12, 10, 10, 9, 11, 14, 11, 11, 10, 10, 11, 11, 11, 13, 14, 12, 9]
+    });
+  });
+
+  /* summary sheet */
+  var S = [];
+  S.push([{ v: L('كشف حساب', 'Account statement'), s: ST.title }]);
+  S.push([{ v: d.inp.broker === 'all' ? L('كل الوسطاء', 'All brokers') : brokerName(d.inp.broker), s: ST.note },
+  { v: (d.inp.from || '') + ' → ' + (d.inp.to || ''), s: ST.note }]);
+  S.push([]);
+  S.push([{ v: L('المؤشر', 'Metric'), s: ST.head }, { v: L('القيمة', 'Value'), s: ST.head }]);
+  var metrics = [
+    [L('عدد الفواتير', 'Invoices'), tot.count, ST.qty],
+    [L('إجمالي المشتريات', 'Total buys'), tot.buyValue, ST.money],
+    [L('إجمالي المبيعات', 'Total sells'), tot.sellValue, ST.money],
+    [L('حجم التداول', 'Turnover'), tot.buyValue + tot.sellValue, ST.money],
+    [L('العمولة', 'Commission'), tot.commission, ST.money],
+    [L('رسوم أخرى', 'Other fees'), tot.otherFees, ST.money],
+    [L('إجمالي الرسوم', 'Total fees'), tot.fees, ST.money],
+    [L('ربح السعر قبل الرسوم', 'Price P&L before fees'), tot.grossPnl, ST.money],
+    [L('الصافي بعد الرسوم', 'Net after fees'), tot.netPnl, ST.money],
+    [L('أثر الرسوم', 'Fee drag'), tot.feeDrag, ST.money],
+    [L('نسبة الرسوم من التداول', 'Fees % of turnover'), (tot.buyValue + tot.sellValue) ? tot.fees / (tot.buyValue + tot.sellValue) : 0, ST.pct]
+  ];
+  metrics.forEach(function (m) { S.push([{ v: m[0], s: ST.text }, { v: m[1], s: m[2] }]); });
+  S.push([]);
+  S.push([{ v: L('تفصيل الرسوم', 'Fee detail'), s: ST.head }, { v: L('المبلغ', 'Amount'), s: ST.head }, { v: L('النسبة من التداول', '% of turnover'), s: ST.head }]);
+  var turn = tot.buyValue + tot.sellValue;
+  [[L('العمولة', 'Commission'), f.commission], [L('حفظ مركزي', 'Custody'), f.custody], [L('البورصة', 'Exchange'), f.exchange],
+  [L('المقاصة', 'Clearing'), f.clearing], [L('تأمين مخاطر', 'Risk'), f.risk], [L('خدمة الهيئة', 'Authority'), f.authority],
+  [L('ضريبة الدمغة', 'Stamp'), f.stamp]].forEach(function (r) {
+    S.push([{ v: r[0], s: ST.text }, { v: num(r[1]), s: ST.money }, { v: turn ? num(r[1]) / turn : 0, s: ST.pct }]);
+  });
+  S.push([]);
+  S.push([{ v: L('تحليل الأسهم', 'Per-stock analysis'), s: ST.head }]);
+  var stockHead = [L('السهم', 'Stock'), L('شراء كمية', 'Buy qty'), L('متوسط الشراء', 'Avg buy'), L('متوسط التكلفة', 'Avg cost'), L('بيع كمية', 'Sell qty'), L('متوسط البيع', 'Avg sell'), L('المتبقي', 'Open qty'), L('تكلفة المتبقي', 'Open cost'), L('الرسوم', 'Fees'), L('ربح السعر', 'Price P&L'), L('الصافي', 'Net'), L('نسبة الرسوم', 'Fee %'), L('سعر التعادل', 'Break-even')];
+  S.push(stockHead.map(function (h) { return { v: h, s: ST.head }; }));
+  d.c.stocks.forEach(function (s) {
+    S.push([
+      { v: s.symbol, s: ST.text }, { v: s.buyQty, s: ST.qty }, { v: s.avgBuyPrice, s: ST.price }, { v: s.avgBuyCost, s: ST.price },
+      { v: s.sellQty, s: ST.qty }, { v: s.avgSellPrice, s: ST.price }, { v: s.openQty, s: ST.qty }, { v: s.openCost, s: ST.money },
+      { v: s.fees, s: ST.money }, { v: s.grossPnl, s: ST.money }, { v: s.netPnl, s: ST.money }, { v: s.feeRate, s: ST.pct }, { v: s.breakEven, s: ST.price }
+    ]);
+  });
+  S.push([{ v: L('الإجمالي', 'Total'), s: ST.boldText }, { v: tot.buyQty, s: ST.totalMoney }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText },
+  { v: tot.sellQty, s: ST.totalMoney }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText },
+  { v: tot.fees, s: ST.totalMoney }, { v: tot.grossPnl, s: ST.totalMoney }, { v: tot.netPnl, s: ST.totalMoney }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText }]);
+  S.push([]);
+  S.push([{ v: L('حسب الوسيط', 'By broker'), s: ST.head }]);
+  S.push([L('الوسيط', 'Broker'), L('عدد الفواتير', 'Invoices'), L('حجم التداول', 'Turnover'), L('العمولة', 'Commission'), L('رسوم أخرى', 'Other fees'), L('إجمالي الرسوم', 'Total fees'), L('نسبة الرسوم', 'Fee %')].map(function (h) { return { v: h, s: ST.head }; }));
+  d.c.brokers.forEach(function (b) {
+    S.push([{ v: brokerName(b.broker), s: ST.text }, { v: b.count, s: ST.qty }, { v: b.turnover, s: ST.money }, { v: b.commission, s: ST.money }, { v: b.otherFees, s: ST.money }, { v: b.fees, s: ST.money }, { v: b.feeRate, s: ST.pct }]);
+  });
+  S.push([]);
+  S.push([{ v: L('تم إنشاء الملف على الجهاز داخل التطبيق — بدون إنترنت.', 'Generated on this device inside the app — no internet.'), s: ST.note }]);
+  sheets.push({ name: L('ملخص', 'Summary').slice(0, 31), rows: S, freeze: 0, rtl: ar, widths: [26, 14, 14, 14, 14, 14, 13, 14, 13, 13, 13, 12, 12] });
+
+  /* reverse trades */
+  var R = [];
+  R.push([L('الصفقات العكسية', 'Reverse trades'), L('نفس الجلسة أو خلال', 'Same session or within')].map(function (x, i) { return { v: i === 0 ? x : (state.settings.window || 0) + L(' يوم', ' day(s)'), s: ST.title }; }));
+  R.push([]);
+  R.push([L('السهم', 'Stock'), L('تاريخ الشراء', 'Buy date'), L('تاريخ البيع', 'Sell date'), L('الكمية', 'Qty'), L('سعر الشراء', 'Buy px'), L('سعر البيع', 'Sell px'), L('فرق السعر', 'Price diff'), L('ربح السعر', 'Gross'), L('الرسوم', 'Fees'), L('الصافي', 'Net'), L('نفس الجلسة', 'Same session')].map(function (h) { return { v: h, s: ST.head }; }));
+  d.c.reverses.pairs.forEach(function (p) {
+    R.push([{ v: p.symbol, s: ST.text }, { v: p.buyDate, s: ST.date }, { v: p.sellDate, s: ST.date }, { v: p.qty, s: ST.qty },
+    { v: p.buyPrice, s: ST.price }, { v: p.sellPrice, s: ST.price }, { v: p.priceDiff, s: ST.price }, { v: p.grossPnl, s: ST.money },
+    { v: p.fees, s: ST.money }, { v: p.netPnl, s: ST.money }, { v: p.sameDay ? L('نعم', 'Yes') : L('لا', 'No'), s: ST.text }]);
+  });
+  var rs = d.c.reverses.summary;
+  R.push([{ v: L('الإجمالي', 'Total'), s: ST.boldText }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText }, { v: rs.qty, s: ST.totalMoney },
+  { v: '', s: ST.boldText }, { v: '', s: ST.boldText }, { v: '', s: ST.boldText }, { v: rs.grossPnl, s: ST.totalMoney }, { v: rs.fees, s: ST.totalMoney }, { v: rs.netPnl, s: ST.totalMoney }, { v: '', s: ST.boldText }]);
+  sheets.push({ name: L('الصفقات العكسية', 'Reverse trades').slice(0, 31), rows: R, freeze: 2, autoFilter: false, rtl: ar, widths: [12, 13, 13, 10, 11, 11, 11, 13, 12, 13, 11] });
+
+  return sheets;
+}
+
+function downloadStatementXlsx() {
+  var d = renderStatement();
+  if (!d || !d.rows.length) return;
+  try {
+    var name = stmtFileName(d, 'xlsx');
+    MASXlsx.download(name, stmtSheets(d));
+    showMsg('stmtMsg', 'ok', L('تم تنزيل ملف Excel: ' + name, 'Excel file downloaded: ' + name));
+  } catch (e) {
+    showMsg('stmtMsg', 'bad', L('تعذّر إنشاء ملف Excel: ' + e.message, 'Could not build the Excel file: ' + e.message));
+  }
+}
+</script>
+<script>/* ===== MAS sheet import: CSV / Excel (.xlsx) statements with column mapping ===== */
+var SHEET_FIELDS = [
+  { k: 'date', ar: 'التاريخ', en: 'Date', req: true },
+  { k: 'symbol', ar: 'الرمز / السهم', en: 'Symbol', req: true },
+  { k: 'side', ar: 'نوع العملية', en: 'Side (buy/sell)', req: true },
+  { k: 'qty', ar: 'الكمية', en: 'Quantity', req: true },
+  { k: 'price', ar: 'السعر', en: 'Price', req: false },
+  { k: 'value', ar: 'القيمة', en: 'Value', req: false },
+  { k: 'commission', ar: 'العمولة', en: 'Commission', req: false },
+  { k: 'custody', ar: 'حفظ مركزي', en: 'Custody', req: false },
+  { k: 'exchange', ar: 'البورصة', en: 'Exchange', req: false },
+  { k: 'clearing', ar: 'المقاصة', en: 'Clearing', req: false },
+  { k: 'risk', ar: 'تأمين مخاطر', en: 'Risk insurance', req: false },
+  { k: 'authority', ar: 'خدمة الهيئة', en: 'Authority fee', req: false },
+  { k: 'stamp', ar: 'ضريبة الدمغة', en: 'Stamp tax', req: false },
+  { k: 'total', ar: 'إجمالي الفاتورة', en: 'Invoice total', req: false },
+  { k: 'invoiceNo', ar: 'رقم الفاتورة', en: 'Invoice no', req: false },
+  { k: 'name', ar: 'اسم الورقة', en: 'Security name', req: false }
+];
+
+var HEADER_HINTS = {
+  date: ['التاريخ', 'تاريخ التنفيذ', 'تاريخ العمليه', 'تاريخ العملية', 'تاريخ', 'date', 'tradedate', 'executiondate', 'session'],
+  symbol: ['الرمز', 'رمز الورقه', 'رمز الورقة', 'السهم', 'الورقه الماليه', 'الورقة المالية', 'الكود', 'symbol', 'ticker', 'code', 'stock', 'security'],
+  side: ['نوع العمليه', 'نوع العملية', 'العمليه', 'العملية', 'شراء/بيع', 'النوع', 'side', 'type', 'buysell', 'operation'],
+  qty: ['الكميه', 'الكمية', 'عدد الاسهم', 'عدد الأسهم', 'qty', 'quantity', 'volume', 'shares'],
+  price: ['السعر', 'سعر التنفيذ', 'سعر', 'price', 'rate'],
+  value: ['القيمه', 'القيمة', 'اجمالي القيمه', 'إجمالي القيمة', 'المبلغ', 'value', 'amount', 'netvalue', 'grossvalue'],
+  commission: ['العموله', 'العمولة', 'عموله', 'عمولة', 'commission', 'brokerage'],
+  custody: ['حفظ مركزي', 'حفظ مركزى', 'امانه حفظ', 'custody', 'depository'],
+  exchange: ['البورصه', 'البورصة', 'رسوم البورصه', 'exchange'],
+  clearing: ['المقاصه', 'المقاصة', 'clearing', 'settlement'],
+  risk: ['تامين مخاطر', 'تأمين مخاطر', 'risk'],
+  authority: ['خدمه الهيئه', 'خدمة الهيئة', 'الهيئه', 'الهيئة', 'authority', 'regulator'],
+  stamp: ['ضريبه الدمغه', 'ضريبة الدمغة', 'الدمغه', 'الدمغة', 'stamp', 'tax'],
+  total: ['الاجمالي', 'الإجمالي', 'اجمالي الفاتوره', 'إجمالي الفاتورة', 'الصافي', 'total', 'grandtotal', 'net'],
+  invoiceNo: ['رقم الفاتوره', 'رقم الفاتورة', 'الفاتوره', 'الفاتورة', 'invoice', 'invoiceno', 'referenceno', 'ref'],
+  name: ['اسم الورقه', 'اسم الورقة', 'اسم السهم', 'name', 'securityname', 'description']
+};
+
+var sheetState = { sheets: [], sheetIdx: 0, headerRow: 0, map: {}, matrix: [], fileName: '' };
+
+function egDigits(s) {
+  return String(s == null ? '' : s).replace(/[\u0660-\u0669]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48); })
+    .replace(/[\u06F0-\u06F9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48); });
+}
+function normHeader(s) {
+  return egDigits(String(s == null ? '' : s)).toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[\s\u00a0_\-\/\\.,:;()\[\]{}#*'"|]+/g, '')
+    .trim();
+}
+
+function parseNumEg(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (v === null || v === undefined) return 0;
+  var s = egDigits(String(v)).trim();
+  if (!s) return 0;
+  s = s.replace(/\u066B/g, '.').replace(/\u066C/g, ',');
+  var neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (/-\s*$/.test(s)) { neg = true; s = s.replace(/-\s*$/, ''); }
+  s = s.replace(/(ج\.?\s?م|جنيه|EGP|LE|£|\$|ر\.?س)/gi, '').replace(/[\s\u00a0]/g, '');
+  s = s.replace(/[^\d.,\-+]/g, '');
+  if (s.indexOf('-') === 0) { neg = true; s = s.slice(1); }
+  s = s.replace(/-/g, '');
+  if (!s) return 0;
+  var dots = (s.match(/\./g) || []).length, commas = (s.match(/,/g) || []).length;
+  if (dots && commas) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) { s = s.replace(/\./g, '').replace(',', '.'); }
+    else { s = s.replace(/,/g, ''); }
+  } else if (commas) {
+    if (commas > 1) s = s.replace(/,/g, '');
+    else {
+      var afterC = s.split(',')[1] || '';
+      s = (afterC.length === 3) ? s.replace(',', '') : s.replace(',', '.');
+    }
+  } else if (dots > 1) {
+    s = s.replace(/\./g, '');
+  }
+  var n = Number(s);
+  if (!isFinite(n)) n = 0;
+  return neg ? -n : n;
+}
+
+function parseDateEg(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number' && v > 1000 && v < 90000) {
+    var d = new Date(Date.UTC(1899, 11, 30) + Math.round(v * 86400000));
+    return d.toISOString().slice(0, 10);
+  }
+  var s = egDigits(String(v)).trim();
+  if (!s) return '';
+  var pad = function (x) { return (String(x).length < 2 ? '0' : '') + x; };
+  var m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s);
+  if (m) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+  m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/.exec(s);
+  if (m) {
+    var y = m[3]; if (y.length === 2) y = '20' + y;
+    return y + '-' + pad(m[2]) + '-' + pad(m[1]); /* day first (Egypt) */
+  }
+  return '';
+}
+
+function parseSideEg(v) {
+  var s = normHeader(v);
+  if (!s) return '';
+  if (/بيع|sale|sell|^s$|^ب$|^b$/.test(s)) return 'sell';
+  if (/شراء|buy|purchase|^ش$/.test(s)) return 'buy';
+  return '';
+}
+
+function parseSymbolEg(v) {
+  var s = egDigits(String(v == null ? '' : v)).toUpperCase().replace(/\s+/g, ' ').trim();
+  s = s.replace(/\.CA$/, '').replace(/\.EGX$/, '');
+  var m = /^([A-Z0-9]{2,8})\b/.exec(s);
+  if (m) return m[1];
+  return s.split(' ')[0] || '';
+}
+
+/* ---------- CSV ---------- */
+function parseCsvText(text) {
+  text = String(text || '').replace(/^\ufeff/, '');
+  var firstLine = (text.split(/\r?\n/)[0] || '');
+  var counts = [[',', (firstLine.match(/,/g) || []).length], [';', (firstLine.match(/;/g) || []).length], ['\t', (firstLine.match(/\t/g) || []).length]];
+  counts.sort(function (a, b) { return b[1] - a[1]; });
+  var delim = counts[0][1] ? counts[0][0] : ',';
+  var rows = [], row = [], field = '', inQ = false, i = 0;
+  while (i < text.length) {
+    var ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+        inQ = false; i++; continue;
+      }
+      field += ch; i++; continue;
+    }
+    if (ch === '"') { inQ = true; i++; continue; }
+    if (ch === delim) { row.push(field); field = ''; i++; continue; }
+    if (ch === '\r') { i++; continue; }
+    if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+    field += ch; i++;
+  }
+  row.push(field);
+  if (row.length > 1 || row[0] !== '') rows.push(row);
+  return rows;
+}
+
+/* ---------- file intake ---------- */
+async function onSheetFile(input) {
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  var name = file.name || '';
+  showMsg('sinMsg', 'info', L('جاري قراءة الملف…', 'Reading the file…'));
+  try {
+    var matrix = null, sheets = [];
+    if (/\.(xlsx|xlsm)$/i.test(name)) {
+      var buf = await file.arrayBuffer();
+      var wb = await MASXlsx.read(buf);
+      sheets = (wb.sheets || []).filter(function (s) { return s.rows && s.rows.length; });
+      if (!sheets.length) throw new Error(L('الملف مفيهوش بيانات.', 'The file has no data.'));
+    } else if (/\.(csv|txt|tsv)$/i.test(name)) {
+      var txt = await file.text();
+      matrix = parseCsvText(txt);
+      sheets = [{ name: L('الملف', 'File'), rows: matrix }];
+    } else if (/\.xls$/i.test(name)) {
+      throw new Error(L('صيغة xls القديمة مش مدعومة. افتح الملف في Excel واحفظه xlsx أو CSV.', 'Old .xls is not supported. Save it as .xlsx or CSV first.'));
+    } else {
+      throw new Error(L('صيغة غير معروفة. استخدم CSV أو xlsx.', 'Unknown format. Use CSV or .xlsx.'));
+    }
+    sheetState.sheets = sheets;
+    sheetState.fileName = name;
+    sheetState.sheetIdx = 0;
+    pickSheetDefaults();
+    renderSheetMapping();
+    showMsg('sinMsg', 'ok', L('تم قراءة الملف: ' + name + ' — راجع الربط واستورد.', 'File read: ' + name + ' — check the mapping and import.'));
+  } catch (e) {
+    showMsg('sinMsg', 'bad', L('تعذّرت قراءة الملف: ' + (e && e.message ? e.message : e), 'Could not read the file: ' + (e && e.message ? e.message : e)));
+  }
+}
+
+function pickSheetDefaults() {
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  var rows = (s && s.rows) || [];
+  var hr = 0, best = -1;
+  for (var i = 0; i < Math.min(rows.length, 12); i++) {
+    var filled = rows[i].filter(function (c) { return String(c == null ? '' : c).trim() !== ''; }).length;
+    var hits = rows[i].filter(function (c) {
+      var n = normHeader(c);
+      return n && Object.keys(HEADER_HINTS).some(function (f) { return HEADER_HINTS[f].some(function (h) { return normHeader(h) === n; }); });
+    }).length;
+    var score = hits * 10 + filled;
+    if (filled >= 2 && score > best) { best = score; hr = i; }
+  }
+  sheetState.headerRow = hr;
+  autoMapSheet();
+}
+
+function autoMapSheet() {
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  var rows = (s && s.rows) || [];
+  var head = rows[sheetState.headerRow] || [];
+  var map = {};
+  var used = {};
+  SHEET_FIELDS.forEach(function (f) {
+    var hints = HEADER_HINTS[f.k] || [];
+    for (var c = 0; c < head.length; c++) {
+      if (used[c]) continue;
+      var n = normHeader(head[c]);
+      if (!n) continue;
+      var hit = hints.some(function (h) { return normHeader(h) === n; });
+      if (hit) { map[f.k] = c; used[c] = 1; break; }
+    }
+  });
+  /* partial match pass for leftovers */
+  SHEET_FIELDS.forEach(function (f) {
+    if (map[f.k] != null) return;
+    var hints = (HEADER_HINTS[f.k] || []).map(normHeader);
+    for (var c = 0; c < head.length; c++) {
+      if (used[c]) continue;
+      var n = normHeader(head[c]);
+      if (!n) continue;
+      if (hints.some(function (h) { return h.length > 2 && (n.indexOf(h) >= 0 || h.indexOf(n) >= 0); })) { map[f.k] = c; used[c] = 1; return; }
+    }
+  });
+  /* remember mapping for the same header signature */
+  var sig = sheetSignature(head);
+  if (state.mapMemory && state.mapMemory[sig]) {
+    map = Object.assign({}, state.mapMemory[sig]);
+  }
+  sheetState.map = map;
+  sheetState.sig = sig;
+}
+
+function sheetSignature(head) {
+  return (head || []).map(normHeader).join('|');
+}
+
+/* ---------- mapping UI ---------- */
+function renderSheetMapping() {
+  var box = document.getElementById('sinMap');
+  if (!box) return;
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  if (!s) { box.innerHTML = ''; return; }
+  var rows = s.rows || [];
+  var head = rows[sheetState.headerRow] || [];
+  var ar = state.lang === 'ar';
+  var h = '';
+
+  if (sheetState.sheets.length > 1) {
+    h += '<div class="row" style="margin-bottom:8px"><div class="field"><label>' + L('ورقة العمل', 'Sheet') + '</label><select onchange="chooseSheet(this.value)">'
+      + sheetState.sheets.map(function (sh, i) { return '<option value="' + i + '"' + (i === sheetState.sheetIdx ? ' selected' : '') + '>' + esc(sh.name) + '</option>'; }).join('')
+      + '</select></div></div>';
+  }
+  h += '<p class="note">' + L('صف العناوين: ', 'Header row: ') + (sheetState.headerRow + 1) + ' — ' + L('عدّله لو العناوين في مكان تاني.', 'change it if the headers sit elsewhere.')
+    + ' <button class="btn small" onclick="shiftHeader(-1)">▲</button> <button class="btn small" onclick="shiftHeader(1)">▼</button></p>';
+
+  h += '<div class="mapgrid">';
+  SHEET_FIELDS.forEach(function (f) {
+    var cur = sheetState.map[f.k];
+    var opts = '<option value="">—</option>' + head.map(function (cell, i) {
+      var lbl = MASXlsx.colName(i) + ': ' + String(cell == null ? '' : cell).slice(0, 22);
+      return '<option value="' + i + '"' + (cur === i ? ' selected' : '') + '>' + esc(lbl) + '</option>';
+    }).join('');
+    h += '<div class="field mapfield' + (f.req ? ' req' : '') + '"><label>' + esc(ar ? f.ar : f.en) + (f.req ? ' *' : '') + '</label>'
+      + '<select onchange="setSheetMap(\'' + f.k + '\', this.value)">' + opts + '</select></div>';
+  });
+  h += '</div>';
+
+  /* preview */
+  var dataRows = rows.slice(sheetState.headerRow + 1).filter(function (r) { return r && r.some(function (c) { return String(c == null ? '' : c).trim() !== ''; }); });
+  h += '<h3 style="margin-top:14px">' + L('معاينة', 'Preview') + ' <span class="note">(' + L('أول', 'first') + ' ' + Math.min(5, dataRows.length) + ' ' + L('سطر', 'row(s)') + ')</span></h3>';
+  h += '<div style="overflow:auto"><table class="prev"><thead><tr>' + ['date', 'symbol', 'side', 'qty', 'price', 'value', 'commission', 'total'].map(function (k) {
+    var f = SHEET_FIELDS.filter(function (x) { return x.k === k; })[0];
+    return '<th>' + esc(ar ? f.ar : f.en) + '</th>';
+  }).join('') + '</tr></thead><tbody>';
+  dataRows.slice(0, 5).forEach(function (r) {
+    var o = mapRowToTrade(r);
+    h += '<tr><td>' + esc(o.date || '—') + '</td><td>' + esc(o.symbol || '—') + '</td><td>' + esc(o.side === 'buy' ? L('شراء', 'Buy') : o.side === 'sell' ? L('بيع', 'Sell') : '—') + '</td>'
+      + '<td class="n">' + (o.qty || '—') + '</td><td class="n">' + (o.price || '—') + '</td><td class="n">' + (o.value ? o.value.toFixed(2) : '—') + '</td>'
+      + '<td class="n">' + (o.commission || 0) + '</td><td class="n">' + (o.invoiceTotal ? o.invoiceTotal.toFixed(2) : '—') + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<p class="note">' + L('عدد السطور القابلة للاستيراد: ', 'Importable rows: ') + countImportable() + ' / ' + dataRows.length + '</p>';
+  h += '<div class="row" style="margin-top:8px"><button class="btn gold" onclick="importSheetRows()">' + L('استورد السطور', 'Import rows') + '</button>'
+    + '<button class="btn small" onclick="cancelSheet()">' + L('إلغاء', 'Cancel') + '</button></div>';
+  box.innerHTML = h;
+}
+
+function chooseSheet(i) {
+  sheetState.sheetIdx = Number(i) || 0;
+  pickSheetDefaults();
+  renderSheetMapping();
+}
+function shiftHeader(d) {
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  var n = (s.rows || []).length;
+  var v = sheetState.headerRow + d;
+  if (v < 0 || v >= n) return;
+  sheetState.headerRow = v;
+  autoMapSheet();
+  renderSheetMapping();
+}
+function setSheetMap(k, v) {
+  if (v === '') delete sheetState.map[k];
+  else sheetState.map[k] = Number(v);
+  renderSheetMapping();
+}
+function cancelSheet() {
+  sheetState.sheets = []; sheetState.map = {};
+  var box = document.getElementById('sinMap'); if (box) box.innerHTML = '';
+  var inp = document.getElementById('sheetInput'); if (inp) inp.value = '';
+  showMsg('sinMsg', '', '');
+}
+
+/* ---------- row building ---------- */
+function mapRowToTrade(r) {
+  var m = sheetState.map;
+  var get = function (k) { return m[k] == null ? '' : (r[m[k]] == null ? '' : r[m[k]]); };
+  var qty = parseNumEg(get('qty'));
+  var price = parseNumEg(get('price'));
+  var value = parseNumEg(get('value'));
+  var commission = parseNumEg(get('commission'));
+  var feeDetail = {
+    custody: parseNumEg(get('custody')), exchange: parseNumEg(get('exchange')), clearing: parseNumEg(get('clearing')),
+    risk: parseNumEg(get('risk')), authority: parseNumEg(get('authority')), stamp: parseNumEg(get('stamp'))
+  };
+  var otherFees = ['custody', 'exchange', 'clearing', 'risk', 'authority', 'stamp'].reduce(function (a, k) { return a + feeDetail[k]; }, 0);
+  var sideRaw = get('side');
+  var side = parseSideEg(sideRaw);
+  if (!side && qty < 0) side = 'sell';
+  if (!side) side = 'buy';
+  var symbol = parseSymbolEg(get('symbol'));
+  var date = parseDateEg(get('date'));
+  if (!date && typeof get('date') === 'string' && /^\d{4}-\d{2}-\d{2}/.test(get('date'))) date = get('date').slice(0, 10);
+  if (!(value > 0)) value = qty * price;
+  var total = parseNumEg(get('total'));
+  var invoiceTotal = total > 0 ? total : value + commission + otherFees;
+  var reconciled = Math.abs(invoiceTotal - (value + commission + otherFees)) < 0.06;
+  var broker = (document.getElementById('sinBroker') || {}).value || 'ostoul';
+  var sname = (sheetState.sheets[sheetState.sheetIdx] || {}).name || '';
+  var sn = normHeader(sname);
+  if (/تايكون|tycoon/.test(sn)) broker = 'tycoon';
+  else if (/اسطول|ostoul/.test(sn)) broker = 'ostoul';
+  return {
+    symbol: symbol, name: String(get('name') || ''), side: side, qty: Math.abs(qty), price: price,
+    value: Math.abs(value), commission: commission, otherFees: otherFees, feeDetail: feeDetail,
+    servicesTotal: commission + otherFees, invoiceTotal: invoiceTotal, reconciled: reconciled,
+    invoiceNo: String(get('invoiceNo') || ''), date: date, broker: broker, source: 'sheet'
+  };
+}
+
+function countImportable() {
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  if (!s) return 0;
+  var rows = (s.rows || []).slice(sheetState.headerRow + 1);
+  var n = 0;
+  rows.forEach(function (r) {
+    if (!r || !r.length) return;
+    var o = mapRowToTrade(r);
+    if (o.symbol && o.qty > 0 && (o.price > 0 || o.value > 0)) n++;
+  });
+  return n;
+}
+
+function importSheetRows() {
+  var s = sheetState.sheets[sheetState.sheetIdx];
+  if (!s) return;
+  var reqMissing = SHEET_FIELDS.filter(function (f) { return f.req && sheetState.map[f.k] == null; });
+  if (reqMissing.length) {
+    showMsg('sinMsg', 'bad', L('لازم تربط: ' + reqMissing.map(function (f) { return f.ar; }).join('، '), 'Map these first: ' + reqMissing.map(function (f) { return f.en; }).join(', ')));
+    return;
+  }
+  var rows = (s.rows || []).slice(sheetState.headerRow + 1);
+  var out = [], skipped = 0;
+  rows.forEach(function (r) {
+    if (!r || !r.length) return;
+    var blank = r.every(function (c) { return String(c == null ? '' : c).trim() === ''; });
+    if (blank) return;
+    var o = mapRowToTrade(r);
+    if (!o.symbol || !(o.qty > 0) || !(o.price > 0 || o.value > 0)) { skipped++; return; }
+    if (!o.date) o.date = '';
+    out.push(o);
+  });
+  if (!out.length) {
+    showMsg('sinMsg', 'bad', L('مفيش سطور صالحة. راجع الربط.', 'No valid rows. Check the mapping.'));
+    return;
+  }
+  /* remember mapping for this header signature */
+  state.mapMemory = state.mapMemory || {};
+  state.mapMemory[sheetState.sig || 'default'] = Object.assign({}, sheetState.map);
+  state.rows = state.rows.concat(out);
+  saveState();
+  renderAll();
+  var msg = L('تم استيراد ' + out.length + ' سطر من ' + (sheetState.fileName || '') + (skipped ? ' (تم تجاهل ' + skipped + ')' : ''), 'Imported ' + out.length + ' row(s) from ' + (sheetState.fileName || '') + (skipped ? ' (' + skipped + ' skipped)' : ''));
+  cancelSheet();
+  showMsg('sinMsg', 'ok', msg);
+  showMsg('importMsg', 'ok', msg);
+}
+</script>
+<script>/* ===== app actions: import, parse, manual entry, export, boot ===== */
+var lastExtracted = '';
+
+function pageToText(items) {
+  var lines = [];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (!it || !it.str || !it.str.trim()) continue;
+    var y = it.transform ? it.transform[5] : 0;
+    var line = null;
+    for (var j = 0; j < lines.length; j++) { if (Math.abs(lines[j].y - y) <= 2.5) { line = lines[j]; break; } }
+    if (!line) { line = { y: y, items: [] }; lines.push(line); }
+    line.items.push(it);
+  }
+  lines.sort(function (a, b) { return b.y - a.y; });
+  return lines.map(function (l) {
+    var its = l.items.slice().sort(function (a, b) { return (a.transform ? a.transform[4] : 0) - (b.transform ? b.transform[4] : 0); });
+    var texts = [], nums = [];
+    its.forEach(function (it) {
+      var s = String(it.str).trim();
+      if (!s) return;
+      if (/^[\-\u2212]?\d[\d,\.]*$/.test(s)) nums.push(s); else texts.push(s);
+    });
+    var out = texts.join(' ');
+    if (nums.length) out += (out ? '\t' : '') + nums.join('\t');
+    return out;
+  }).join('\n');
+}
+
+async function readPdfText(file) {
+  if (typeof pdfjsLib === 'undefined') throw new Error('pdfjs missing');
+  var buf = await file.arrayBuffer();
+  var doc = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+  var pages = [];
+  for (var p = 1; p <= doc.numPages; p++) {
+    var page = await doc.getPage(p);
+    var tc = await page.getTextContent();
+    pages.push(pageToText(tc.items));
+  }
+  return pages.join('\f');
+}
+
+function addRows(rows) {
+  var seen = {};
+  rows.forEach(function (r) {
+    r.value = r.value != null && r.value > 0 ? r.value : num(r.qty) * num(r.price);
+    state.rows.push(r);
+  });
+  saveState();
+  renderAll();
+}
+
+async function handleFiles(files) {
+  var broker = document.getElementById('impBroker').value;
+  var list = Array.prototype.slice.call(files || []);
+  if (!list.length) { showMsg('importMsg', 'warn', t('msg.noFile')); return; }
+  showMsg('importMsg', 'info', t('msg.reading'));
+  var allRows = [], texts = [], pages = 0, warnings = [];
+  for (var i = 0; i < list.length; i++) {
+    try {
+      var text = await readPdfText(list[i]);
+      texts.push(text);
+      var res = MASEngine.parseInvoiceDoc(text, { broker: broker });
+      pages += res.pages;
+      if (res.rows.length) { allRows = allRows.concat(res.rows); warnings = warnings.concat(res.warnings || []); }
+      else {
+        var alt = MASEngine.parseLines(text, { broker: broker });
+        allRows = allRows.concat(alt.rows);
+        warnings = warnings.concat(alt.warnings || []);
+      }
+    } catch (e) {
+      var base = (typeof pdfjsLib === 'undefined') ? t('msg.pdfOffline') : t('msg.pdfFail');
+      showMsg('importMsg', 'err', base + ' (' + (e && e.message ? e.message : e) + ')');
+      return;
+    }
+  }
+  lastExtracted = texts.join('\n\n');
+  var rawBox = document.getElementById('rawBox');
+  if (rawBox) rawBox.value = lastExtracted;
+  if (!allRows.length) { showMsg('importMsg', 'err', t('msg.noparse')); return; }
+  addRows(allRows);
+  var bad = allRows.filter(function (r) { return r.reconciled === false; });
+  var msg = t('msg.parsed').replace('{n}', allRows.length).replace('{p}', pages);
+  showMsg('importMsg', bad.length ? 'warn' : 'ok', msg + ' ' + (bad.length ? t('msg.reconBad').replace('{n}', bad.length) : t('msg.recon')));
+  goPage('input');
+}
+
+function parsePasted() {
+  var text = document.getElementById('pasteBox').value || '';
+  if (!text.trim()) { showMsg('importMsg', 'warn', t('msg.noparse')); return; }
+  var broker = document.getElementById('impBroker').value;
+  var res;
+  if (/فاتورة/.test(text) && /\.CA|الكمية/.test(text)) res = MASEngine.parseInvoiceDoc(text, { broker: broker });
+  else if (/\t/.test(text) || /(الكمية|كمية|qty).*(السعر|سعر|price)/i.test(text)) res = MASEngine.parseTabular(text, { broker: broker });
+  else res = MASEngine.parseLines(text, { broker: broker });
+  if (!res.rows.length) {
+    res = MASEngine.parseTabular(text, { broker: broker });
+    if (!res.rows.length) res = MASEngine.parseLines(text, { broker: broker });
+  }
+  if (!res.rows.length) { showMsg('importMsg', 'err', t('msg.noparse')); return; }
+  addRows(res.rows);
+  showMsg('importMsg', 'ok', t('msg.parsed').replace('{n}', res.rows.length).replace('{p}', res.pages || 1));
+}
+
+function showRaw() {
+  var w = document.getElementById('rawWrap');
+  w.classList.toggle('hidden');
+  if (!w.classList.contains('hidden') && !document.getElementById('rawBox').value && lastExtracted) {
+    document.getElementById('rawBox').value = lastExtracted;
+  }
+}
+
+function addManual() {
+  var sym = (document.getElementById('mSymbol').value || '').toUpperCase().trim();
+  var qty = num(String(document.getElementById('mQty').value).replace(/,/g, ''));
+  var price = num(String(document.getElementById('mPrice').value).replace(/,/g, ''));
+  if (!sym || !(qty > 0) || !(price > 0)) { showMsg('manualMsg', 'err', t('msg.badrow')); return; }
+  addRows([{
+    symbol: sym,
+    side: document.getElementById('mSide').value,
+    qty: qty, price: price, value: qty * price,
+    commission: num(String(document.getElementById('mComm').value).replace(/,/g, '')),
+    otherFees: num(String(document.getElementById('mOther').value).replace(/,/g, '')),
+    date: document.getElementById('mDate').value || '',
+    broker: document.getElementById('impBroker').value,
+    reconciled: null, source: 'manual'
+  }]);
+  document.getElementById('mSymbol').value = '';
+  document.getElementById('mQty').value = '';
+  document.getElementById('mPrice').value = '';
+  document.getElementById('mComm').value = '';
+  document.getElementById('mOther').value = '';
+  showMsg('manualMsg', 'ok', t('msg.added'));
+  document.getElementById('mSymbol').focus();
+}
+
+function fillToday() {
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  document.getElementById('mDate').value = iso;
+}
+
+function loadSample() {
+  var d = new Date(); d.setDate(d.getDate() - 1);
+  var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  addRows([
+    { symbol: 'COMI', side: 'buy', qty: 1000, price: 82.5, value: 82500, commission: 20.63, otherFees: 90.5, date: iso, broker: 'ostoul', reconciled: null, source: 'sample' },
+    { symbol: 'COMI', side: 'sell', qty: 1000, price: 82.1, value: 82100, commission: 20.53, otherFees: 90.1, date: iso, broker: 'ostoul', reconciled: null, source: 'sample' },
+    { symbol: 'LUTS', side: 'buy', qty: 50000, price: 0.61, value: 30500, commission: 7.63, otherFees: 36.5, date: iso, broker: 'ostoul', reconciled: null, source: 'sample' },
+    { symbol: 'LUTS', side: 'sell', qty: 50000, price: 0.62, value: 31000, commission: 7.75, otherFees: 36.9, date: iso, broker: 'ostoul', reconciled: null, source: 'sample' }
+  ]);
+  showMsg('manualMsg', 'info', state.lang === 'ar' ? 'تم تحميل 4 سطور تجريبية — امسحها قبل العمل الحقيقي.' : 'Loaded 4 sample lines — clear them before real work.');
+}
+
+function clearAll() {
+  if (!confirm(state.lang === 'ar' ? 'مسح كل السطور؟' : 'Clear all lines?')) return;
+  state.rows = [];
+  saveState(); renderAll();
+  showMsg('manualMsg', 'ok', t('msg.cleared'));
+}
+
+function exportCsv() {
+  var head = ['date', 'broker', 'symbol', 'side', 'qty', 'price', 'value', 'commission', 'otherFees'];
+  var lines = [head.join(',')];
+  state.rows.forEach(function (r) {
+    lines.push([r.date, r.broker, r.symbol, r.side, r.qty, r.price, num(r.value) || r.qty * r.price, num(r.commission), num(r.otherFees)].join(','));
+  });
+  var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mas-invoices.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+function saveSettings() {
+  var el = function (id) { return document.getElementById(id); };
+  state.settings.rateO = num(el('setRateO').value);
+  state.settings.rateT = num(el('setRateT').value);
+  state.settings.min = num(el('setMin').value);
+  state.settings.window = num(el('setWindow').value);
+  var prices = {};
+  (el('setPrices').value || '').split('\n').forEach(function (l) {
+    var m = l.split('=');
+    if (m.length === 2) {
+      var k = m[0].trim().toUpperCase(), v = num(m[1]);
+      if (k && v > 0) prices[k] = v;
+    }
+  });
+  state.settings.prices = prices;
+  saveState(); renderAll();
+  showMsg('setMsg', 'ok', t('msg.saved'));
+}
+
+function goPage(name) {
+  document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-page') === name); });
+  document.querySelectorAll('section.page').forEach(function (s) { s.classList.toggle('on', s.id === 'page-' + name); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function boot() {
+  window.addEventListener('error', function (e) {
+    var d = document.createElement('div');
+    d.className = 'msg err';
+    d.style.margin = '10px 14px';
+    d.textContent = 'خطأ في التطبيق / App error: ' + (e.message || e.type);
+    document.body.insertBefore(d, document.body.firstChild);
+  });
+  loadState();
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { goPage(b.getAttribute('data-page')); });
+  });
+  var fi = document.getElementById('pdfInput');
+  if (fi) fi.addEventListener('change', function () { handleFiles(fi.files); });
+  fillToday();
+  applyLang();
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
